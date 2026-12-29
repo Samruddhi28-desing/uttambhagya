@@ -231,8 +231,8 @@ export class HomePage implements OnInit, AfterViewInit {
     },
     {
       label: 'Reviews',
-      title: 'Patron Reflections',
-      description: 'Read stories and reflections shared by families across Manchar, Ambegaon, and Pune.',
+      title: 'Google Maps Reviews',
+      description: 'Read verified customer reviews directly from our Google Maps listing in Manchar, Pune.',
       route: '/testimonials',
       icon: 'format_quote',
       cta: 'Read Testimonials',

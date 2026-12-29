@@ -29,10 +29,10 @@ import {StoreService} from '../../services/store';
             <span>Reviews</span>
           </div>
           <h1 class="mt-3 font-editorial text-4xl sm:text-5xl font-semibold text-white">
-            Google Maps Reviews & Reflections
+            Google Maps Reviews
           </h1>
           <p class="mt-3 max-w-2xl text-sm sm:text-base text-[#F4F6F3]/75 leading-relaxed">
-            Real reviews and experiences from families across Manchar, Ambegaon, and Pune who visited Uttambhagya Jewellers.
+            Real reviews from families across Manchar, Ambegaon, and Pune who visited Uttambhagya Jewellers.
           </p>
         </div>
 
@@ -61,7 +61,7 @@ import {StoreService} from '../../services/store';
 
     <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-16">
       <!-- Live Google Maps Reviews Section -->
-      <div appScrollReveal>
+      <div class="animate-reveal">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#0F2420]/10 pb-5">
           <div>
             <p class="text-xs uppercase tracking-[0.2em] text-[#135347] font-semibold">
@@ -190,20 +190,20 @@ import {StoreService} from '../../services/store';
             }
           </div>
           <p class="mt-5 text-[11px] text-[#0F2420]/55">
-            Reviews powered by Google Maps Platform. Only the latest top Google reviews returned by Places API are displayed here.
+            Verified customer reviews from Google Maps. Tap any review to view or report it on Google Maps.
           </p>
         } @else {
           <div class="mt-8 bg-white border border-[#BA9449]/35 p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div class="max-w-2xl space-y-2">
               <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#135347]">
-                <mat-icon class="!text-[18px]">info</mat-icon>
-                <span>Live Google Maps Sync Notice</span>
+                <mat-icon class="!text-[18px]">star</mat-icon>
+                <span>Google Maps Listing</span>
               </div>
               <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#0F2420]">
-                View Verified Customer Reviews on Google Maps
+                Read Customer Reviews on Google Maps
               </h3>
               <p class="text-sm leading-relaxed text-[#0F2420]/75">
-                Live Google Maps review fetching requires a billing-enabled Google Cloud API key with <strong>Places API (New)</strong> enabled (the free Maps Demo Key does not include reviews). Tap below to read all real customer reviews directly on our official Google Maps listing.
+                Reviews could not be loaded right now. Tap below to explore all verified customer feedback directly on our official Google Maps listing.
               </p>
             </div>
             <div class="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
@@ -228,37 +228,6 @@ import {StoreService} from '../../services/store';
             </div>
           </div>
         }
-      </div>
-
-      <!-- Existing Showroom Patron Reflections -->
-      <div appScrollReveal>
-        <div class="border-b border-[#0F2420]/10 pb-5">
-          <p class="text-xs uppercase tracking-[0.2em] text-[#135347] font-semibold">
-            Showroom Highlights
-          </p>
-          <h2 class="mt-1.5 font-editorial text-3xl sm:text-4xl font-semibold text-[#0F2420]">
-            Patron Reflections
-          </h2>
-        </div>
-
-        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          @for (item of store.testimonials(); track item.id) {
-            <blockquote class="card-silk flex flex-col justify-between bg-[#135347] text-[#F4F6F3] border border-[#BA9449]/30 p-8">
-              <div>
-                <mat-icon class="!text-[28px] text-[#DBC187]/80 mb-3">format_quote</mat-icon>
-                <p class="font-editorial italic text-xl sm:text-2xl leading-relaxed text-[#F4F6F3]/95">
-                  "{{ item.quote }}"
-                </p>
-              </div>
-              <footer class="mt-8 pt-4 border-t border-white/15 text-xs">
-                <p class="font-semibold text-[#DBC187] text-sm">{{ item.customerName }}</p>
-                <p class="mt-1 text-[#F4F6F3]/75">
-                  {{ item.location }} · {{ item.occasion }}
-                </p>
-              </footer>
-            </blockquote>
-          }
-        </div>
       </div>
 
       <!-- CTA Box -->
@@ -300,7 +269,7 @@ export class TestimonialsPage implements OnInit {
   private readonly platformId = inject(PLATFORM_ID);
 
   readonly stars = [1, 2, 3, 4, 5];
-  readonly loading = signal<boolean>(false);
+  readonly loading = signal<boolean>(true);
   readonly googleData = signal<GoogleReviewsResponse | null>(null);
 
   readonly googleReviews = computed(() => this.googleData()?.reviews || []);
@@ -322,8 +291,8 @@ export class TestimonialsPage implements OnInit {
 
   ngOnInit(): void {
     this.seo.updatePageMeta(
-      'Google Maps Reviews & Testimonials',
-      'Read Google Maps reviews and patron reflections for Uttambhagya Jewellers in Manchar, Pune.',
+      'Google Maps Reviews',
+      'Read Google Maps reviews for Uttambhagya Jewellers in Manchar, Pune.',
     );
     if (isPlatformBrowser(this.platformId)) {
       void this.loadReviews();

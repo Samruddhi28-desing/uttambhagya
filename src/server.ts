@@ -228,7 +228,7 @@ async function fetchLiveGoogleReviews(defaultMapUrl: string): Promise<GoogleRevi
       googleMapsUri: defaultMapUrl,
       reviews: [],
     };
-    cachedReviews = {data: errRes, expiresAt: now + REVIEWS_FAILURE_TTL_MS};
+    cachedReviews = {data: errRes, expiresAt: now + 60_000};
     return errRes;
   }
 }
