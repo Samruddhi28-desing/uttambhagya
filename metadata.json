@@ -1,0 +1,6 @@
+{
+  "name": "Uttambhagya Jewellers",
+  "description": "Every Occasion Deserves a Touch of Gold. Luxury gold, diamond, silver, bridal, and traditional jewellery showroom in Manchar, Pune.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

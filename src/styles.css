@@ -1,0 +1,220 @@
+/* Uttambhagya Jewellers — Royal Emerald & Pearl Alabaster Design System */
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-brass: #BA9449;
+  --color-brass-light: #DBC187;
+  --color-alabaster: #F4F6F3;
+  --color-mist: #E6ECE8;
+  --color-emerald-royal: #135347;
+  --color-emerald-deep: #0C3A31;
+  --color-obsidian: #0F2420;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: #F4F6F3;
+  color: #0F2420;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Satin brass ribbon sheen on primary actions */
+@keyframes satinLustreSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.gold-shimmer-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gold-shimmer-btn:active {
+  transform: scale(0.985);
+}
+
+.gold-shimmer-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 38%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(219, 193, 135, 0.42) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-22deg);
+  pointer-events: none;
+}
+
+.gold-shimmer-btn:hover::after {
+  animation: satinLustreSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Navigation sliding brass hairline underline */
+.nav-silk-link {
+  position: relative;
+}
+
+.nav-silk-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: #BA9449;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-silk-link:hover::after,
+.nav-silk-link.nav-active::after {
+  transform: scaleX(1);
+}
+
+/* Product card top brass hairline trace + silky elevation */
+.card-silk {
+  position: relative;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-silk::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #135347 0%, #BA9449 50%, #135347 100%);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.card-silk:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px -12px rgba(15, 36, 32, 0.16);
+  border-color: rgba(186, 148, 73, 0.45);
+}
+
+.card-silk:hover::before {
+  transform: scaleX(1);
+}
+
+/* Cinematic slow aperture drift for hero showcase image */
+@keyframes heroApertureGlide {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.hero-aperture-img {
+  animation: heroApertureGlide 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Scroll-triggered silk settle reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Route / section entrance curtain */
+@keyframes silkSettleIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: silkSettleIn 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Soft brass modal entrance */
+@keyframes modalVeilIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-modal {
+  animation: modalVeilIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gold-shimmer-btn:hover::after,
+  .hero-aperture-img,
+  .animate-reveal,
+  .animate-modal {
+    animation: none;
+  }
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .card-silk:hover {
+    transform: none;
+  }
+}

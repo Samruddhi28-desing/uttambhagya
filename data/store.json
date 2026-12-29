@@ -1,0 +1,1037 @@
+{
+  "categories": [
+    {
+      "slug": "gold-jewellery",
+      "name": "Gold Jewellery",
+      "subtitle": "916 Hallmarked Classics & Contemporary Ornaments",
+      "description": "Explore pure 916 hallmarked gold creations crafted for weddings, festivals, and cherished milestones.",
+      "motif": "gold"
+    },
+    {
+      "slug": "diamond-jewellery",
+      "name": "Diamond Jewellery",
+      "subtitle": "Refined Brilliance & Modern Solitaire Settings",
+      "description": "Delicate stone-set rings, pendants, and fine accents tailored for effortless poise.",
+      "motif": "diamond"
+    },
+    {
+      "slug": "silver-jewellery",
+      "name": "Silver Jewellery",
+      "subtitle": "Sacred Articles, Anklets & Fine Silverware",
+      "description": "Graceful silver ornaments, ceremonial articles, and thoughtful gifting pieces.",
+      "motif": "silver"
+    },
+    {
+      "slug": "bridal-jewellery",
+      "name": "Bridal Jewellery",
+      "subtitle": "Heirloom Wedding Sets for Maharashtrian Brides",
+      "description": "Statement bridal necklaces, chokers, and ensembles curated for unforgettable wedding ceremonies.",
+      "motif": "bridal"
+    },
+    {
+      "slug": "necklace-sets",
+      "name": "Necklace Sets",
+      "subtitle": "Harmonious Necklaces with Matching Earrings",
+      "description": "Coordinated festive and bridal necklace sets finished with fine stone and pearl artistry.",
+      "motif": "necklace"
+    },
+    {
+      "slug": "mangalsutra",
+      "name": "Mangalsutra",
+      "subtitle": "Sacred Ties in Traditional & Modern Silhouettes",
+      "description": "From classic vati mangalsutras to contemporary daily-wear gold chains.",
+      "motif": "mangalsutra"
+    },
+    {
+      "slug": "earrings",
+      "name": "Earrings",
+      "subtitle": "Jhumkas, Tops, Studs & Festive Drops",
+      "description": "Intricately detailed earrings designed to frame every celebration with warmth.",
+      "motif": "earrings"
+    },
+    {
+      "slug": "bangles",
+      "name": "Bangles",
+      "subtitle": "Patlya, Kadas & Bridal Chooda Gold",
+      "description": "Hand-engraved gold bangles and timeless kadas crafted for comfort and durability.",
+      "motif": "bangles"
+    },
+    {
+      "slug": "rings",
+      "name": "Rings",
+      "subtitle": "Solitaire Bands, Couple Rings & Classic Signets",
+      "description": "Precision-finished gold and stone rings for engagements, anniversaries, and everyday elegance.",
+      "motif": "rings"
+    },
+    {
+      "slug": "chains",
+      "name": "Chains",
+      "subtitle": "Timeless Gold Links for Men & Women",
+      "description": "Durable everyday and occasion gold chains crafted with balanced weight and finish.",
+      "motif": "chains"
+    },
+    {
+      "slug": "traditional-jewellery",
+      "name": "Traditional Jewellery",
+      "subtitle": "Antique, Temple & Heritage Maharashtrian Craft",
+      "description": "Celebrating authentic regional artistry including antique, temple, and festive designs.",
+      "motif": "traditional"
+    },
+    {
+      "slug": "daily-wear-jewellery",
+      "name": "Daily Wear Jewellery",
+      "subtitle": "Lightweight Grace for Every Day",
+      "description": "Understated gold rings, chains, and delicate accents made for comfortable everyday wear.",
+      "motif": "daily"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-kundan-emerald-set",
+      "name": "Kundan & Emerald Stone Bridal Necklace Set",
+      "categorySlug": "necklace-sets",
+      "secondaryCategories": [
+        "bridal-jewellery",
+        "traditional-jewellery",
+        "gold-jewellery"
+      ],
+      "description": "Handcrafted traditional necklace set with delicate pearl drops, ruby-toned and white stones, an emerald-green centerpiece, and matching drop earrings from Uttambhagya Jewellers.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "images": [
+        "/assets/aistudio/WhatsApp_Image_2026-12-11_at_3.51.59_PM_a0cad076.jpeg"
+      ],
+      "createdAt": "2026-12-11T10:00:00.000Z",
+      "updatedAt": "2026-12-11T10:00:00.000Z"
+    },
+    {
+      "id": "prod-solitaire-crossover-ring",
+      "name": "Two-Tone Solitaire Crossover Ring",
+      "categorySlug": "rings",
+      "secondaryCategories": [
+        "gold-jewellery",
+        "diamond-jewellery",
+        "daily-wear-jewellery"
+      ],
+      "description": "Refined two-tone gold ring featuring a diagonal white-metal ribbon embracing a square-set central solitaire stone.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "images": [
+        "/assets/aistudio/WhatsApp_Image_2026-12-11_at_3.51.58_PM__1__01cc5eb5.jpeg"
+      ],
+      "createdAt": "2026-12-11T10:05:00.000Z",
+      "updatedAt": "2026-12-11T10:05:00.000Z"
+    },
+    {
+      "id": "prod-sculpted-matte-band",
+      "name": "Sculpted Matte & Mirror Gold Band",
+      "categorySlug": "rings",
+      "secondaryCategories": [
+        "gold-jewellery",
+        "daily-wear-jewellery"
+      ],
+      "description": "Modern architectural band ring uniting diagonal satin-matte planes with mirror-polished facets for enduring everyday sophistication.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "images": [
+        "/assets/aistudio/WhatsApp_Image_2026-12-11_at_3.51.58_PM_d1b969e9.jpeg"
+      ],
+      "createdAt": "2026-12-11T10:10:00.000Z",
+      "updatedAt": "2026-12-11T10:10:00.000Z"
+    },
+    {
+      "id": "prod-dual-vati-emerald-mangalsutra",
+      "name": "Emerald-Beaded Dual-Vati Gold Mangalsutra",
+      "categorySlug": "mangalsutra",
+      "secondaryCategories": [
+        "gold-jewellery",
+        "traditional-jewellery",
+        "bridal-jewellery"
+      ],
+      "description": "Ornate dual-wati traditional gold mangalsutra accented with emerald-toned beaded drops and fine floral motif detailing.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "images": [
+        "/assets/catalog/dsc06367.jpg",
+        "/assets/catalog/dsc06371.jpg",
+        "/assets/catalog/dsc06366.jpg",
+        "/assets/catalog/dsc06363.jpg",
+        "/assets/catalog/dsc06361.jpg"
+      ],
+      "createdAt": "2026-12-23T10:00:00.000Z",
+      "updatedAt": "2026-12-23T10:00:00.000Z"
+    },
+    {
+      "id": "prod-bridal-green-stone-necklace-set",
+      "name": "Gold Bridal Necklace & Drop Earrings Set",
+      "categorySlug": "necklace-sets",
+      "secondaryCategories": [
+        "bridal-jewellery",
+        "gold-jewellery",
+        "traditional-jewellery"
+      ],
+      "description": "Sculpted traditional gold collar necklace crowned with a green-stone floral centerpiece and coordinated drop earrings.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "images": [
+        "/assets/catalog/dsc06378.jpg",
+        "/assets/catalog/dsc06373.jpg"
+      ],
+      "createdAt": "2026-12-23T10:01:00.000Z",
+      "updatedAt": "2026-12-23T10:01:00.000Z"
+    },
+    {
+      "id": "prod-floral-ruby-emerald-necklace",
+      "name": "Floral Ruby & Emerald-Drop Gold Necklace Set",
+      "categorySlug": "necklace-sets",
+      "secondaryCategories": [
+        "bridal-jewellery",
+        "gold-jewellery",
+        "traditional-jewellery"
+      ],
+      "description": "Openwork floral collar necklace finished with pink-ruby tones, emerald drops, and matching dangler earrings.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "images": [
+        "/assets/catalog/dsc06386.jpg",
+        "/assets/catalog/dsc06381.jpg",
+        "/assets/catalog/dsc06383.jpg"
+      ],
+      "createdAt": "2026-12-23T10:02:00.000Z",
+      "updatedAt": "2026-12-23T10:02:00.000Z"
+    },
+    {
+      "id": "prod-royal-choker-bangle-ensemble",
+      "name": "Royal Bridal Choker, Earrings & Bangle Ensemble",
+      "categorySlug": "bridal-jewellery",
+      "secondaryCategories": [
+        "necklace-sets",
+        "bangles",
+        "earrings",
+        "gold-jewellery"
+      ],
+      "description": "Coordinated bridal suite uniting a pearl-and-stone choker necklace, floral stud earrings, and matching stone-set bangles.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "images": [
+        "/assets/catalog/dsc06387.jpg",
+        "/assets/catalog/dsc06388.jpg",
+        "/assets/catalog/dsc06392.jpg"
+      ],
+      "createdAt": "2026-12-23T10:03:00.000Z",
+      "updatedAt": "2026-12-23T10:03:00.000Z"
+    },
+    {
+      "id": "prod-stone-choker-drop-set",
+      "name": "Stone-Studded Gold Choker & Drop Earrings Set",
+      "categorySlug": "necklace-sets",
+      "secondaryCategories": [
+        "bridal-jewellery",
+        "gold-jewellery"
+      ],
+      "description": "Close-fitting bridal gold choker accented with floral stone work and graceful matching drop earrings.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "images": [
+        "/assets/catalog/dsc06400.jpg"
+      ],
+      "createdAt": "2026-12-23T10:04:00.000Z",
+      "updatedAt": "2026-12-23T10:04:00.000Z"
+    },
+    {
+      "id": "prod-filigree-vati-stone-mangalsutra",
+      "name": "Traditional Dual-Vati Mangalsutra (Green & Ruby Links)",
+      "categorySlug": "mangalsutra",
+      "secondaryCategories": [
+        "gold-jewellery",
+        "traditional-jewellery",
+        "bridal-jewellery"
+      ],
+      "description": "Handcrafted broad-link mangalsutra highlighted with green and ruby-toned stone accents and twin floral filigree vati pendants.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "images": [
+        "/assets/catalog/dsc06402.jpg",
+        "/assets/catalog/dsc06403.jpg",
+        "/assets/catalog/dsc06405.jpg"
+      ],
+      "createdAt": "2026-12-23T10:05:00.000Z",
+      "updatedAt": "2026-12-23T10:05:00.000Z"
+    },
+    {
+      "id": "prod-classic-long-bead-mangalsutra",
+      "name": "Classic Long Gold Bead Mangalsutra with Twin Vati",
+      "categorySlug": "mangalsutra",
+      "secondaryCategories": [
+        "traditional-jewellery",
+        "gold-jewellery",
+        "bridal-jewellery"
+      ],
+      "description": "Full-length Maharashtrian bridal mangalsutra combining finely strung black beads with ornate twin gold vati.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "images": [
+        "/assets/catalog/dsc06417.jpg",
+        "/assets/catalog/dsc06409.jpg"
+      ],
+      "createdAt": "2026-12-23T10:06:00.000Z",
+      "updatedAt": "2026-12-23T10:06:00.000Z"
+    },
+    {
+      "id": "prod-delicate-daily-mangalsutras",
+      "name": "Delicate Daily-Wear Short Mangalsutra Collection",
+      "categorySlug": "daily-wear-jewellery",
+      "secondaryCategories": [
+        "mangalsutra",
+        "gold-jewellery"
+      ],
+      "description": "Lightweight modern short mangalsutra designs combining fine gold chains, black beads, and subtle stone pendants.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "images": [
+        "/assets/catalog/dsc06422.jpg",
+        "/assets/catalog/dsc06425.jpg"
+      ],
+      "createdAt": "2026-12-23T10:07:00.000Z",
+      "updatedAt": "2026-12-23T10:07:00.000Z"
+    },
+    {
+      "id": "prod-heritage-carved-twin-vati",
+      "name": "Heritage Carved Twin-Vati Gold Mangalsutra",
+      "categorySlug": "mangalsutra",
+      "secondaryCategories": [
+        "gold-jewellery",
+        "traditional-jewellery"
+      ],
+      "description": "Traditional carved gold chain mangalsutra anchored by a pair of deeply textured dome vati pendants.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "images": [
+        "/assets/catalog/dsc06430.jpg",
+        "/assets/catalog/dsc06433.jpg"
+      ],
+      "createdAt": "2026-12-23T10:08:00.000Z",
+      "updatedAt": "2026-12-23T10:08:00.000Z"
+    },
+    {
+      "id": "prod-ruby-chandbali-earrings",
+      "name": "Ruby-Stone Gold Chandbali Drop Earrings",
+      "categorySlug": "earrings",
+      "secondaryCategories": [
+        "gold-jewellery",
+        "traditional-jewellery"
+      ],
+      "description": "Traditional floral gold drop earrings brightened with pink-ruby stone work and delicate bead fringes.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "images": [
+        "/assets/catalog/dsc06438.jpg",
+        "/assets/catalog/dsc06435.jpg"
+      ],
+      "createdAt": "2026-12-23T10:09:00.000Z",
+      "updatedAt": "2026-12-23T10:09:00.000Z"
+    },
+    {
+      "id": "prod-floral-stone-studs-kudya",
+      "name": "Traditional Floral Stone Gold Ear Studs (Kudya)",
+      "categorySlug": "earrings",
+      "secondaryCategories": [
+        "gold-jewellery",
+        "daily-wear-jewellery",
+        "traditional-jewellery"
+      ],
+      "description": "Classic round multi-stone Maharashtrian ear studs crafted for festive poise and comfortable everyday wear.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "images": [
+        "/assets/catalog/dsc06442.jpg",
+        "/assets/catalog/dsc06443.jpg"
+      ],
+      "createdAt": "2026-12-23T10:10:00.000Z",
+      "updatedAt": "2026-12-23T10:10:00.000Z"
+    },
+    {
+      "id": "prod-multistone-earring-assortment",
+      "name": "Multi-Stone Gold Earrings & Studs Assortment",
+      "categorySlug": "earrings",
+      "secondaryCategories": [
+        "gold-jewellery",
+        "traditional-jewellery",
+        "daily-wear-jewellery"
+      ],
+      "description": "Curated assortment of ruby, emerald, and white-stone traditional gold tops and festive jhumka drops.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "images": [
+        "/assets/catalog/dsc06450.jpg",
+        "/assets/catalog/dsc06447.jpg"
+      ],
+      "createdAt": "2026-12-23T10:11:00.000Z",
+      "updatedAt": "2026-12-23T10:11:00.000Z"
+    },
+    {
+      "id": "prod-sculpted-temple-ruby-necklace",
+      "name": "Sculpted Temple Gold Bridal Necklace",
+      "categorySlug": "necklace-sets",
+      "secondaryCategories": [
+        "bridal-jewellery",
+        "gold-jewellery",
+        "traditional-jewellery"
+      ],
+      "description": "Rich yellow-gold sculpted collar necklace embellished with scalloped golden bead drops and a ruby centerpiece.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "images": [
+        "/assets/catalog/dsc06455.jpg",
+        "/assets/catalog/dsc06453.jpg"
+      ],
+      "createdAt": "2026-12-23T10:12:00.000Z",
+      "updatedAt": "2026-12-23T10:12:00.000Z"
+    },
+    {
+      "id": "prod-antique-short-mangalsutra-trio",
+      "name": "Traditional Antique Gold Short Mangalsutra Trio",
+      "categorySlug": "mangalsutra",
+      "secondaryCategories": [
+        "traditional-jewellery",
+        "gold-jewellery"
+      ],
+      "description": "Three handcrafted antique-finish gold pendant mangalsutras featuring traditional geometric and temple embossing.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "images": [
+        "/assets/catalog/dsc06467.jpg",
+        "/assets/catalog/dsc06464.jpg",
+        "/assets/catalog/dsc06470.jpg"
+      ],
+      "createdAt": "2026-12-23T10:13:00.000Z",
+      "updatedAt": "2026-12-23T10:13:00.000Z"
+    },
+    {
+      "id": "prod-temple-gold-necklace-jhumka",
+      "name": "Traditional Temple Gold Necklace & Jhumka Set",
+      "categorySlug": "bridal-jewellery",
+      "secondaryCategories": [
+        "necklace-sets",
+        "traditional-jewellery",
+        "gold-jewellery"
+      ],
+      "description": "Elaborate carved temple-style bridal gold necklace paired with ornate matching drop earrings.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "images": [
+        "/assets/catalog/dsc06480.jpg",
+        "/assets/catalog/dsc06477.jpg",
+        "/assets/catalog/dsc06475.jpg"
+      ],
+      "createdAt": "2026-12-23T10:14:00.000Z",
+      "updatedAt": "2026-12-23T10:14:00.000Z"
+    },
+    {
+      "id": "prod-antique-layered-haar-jhumka",
+      "name": "Antique Layered Gold Haar & Bell Jhumka Set",
+      "categorySlug": "traditional-jewellery",
+      "secondaryCategories": [
+        "bridal-jewellery",
+        "necklace-sets",
+        "earrings",
+        "gold-jewellery"
+      ],
+      "description": "Multi-strand textured gold haar centered with a sculpted medallion pendant and matching bell jhumkas.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "images": [
+        "/assets/catalog/dsc06490.jpg",
+        "/assets/catalog/dsc06483.jpg",
+        "/assets/catalog/dsc06486.jpg"
+      ],
+      "createdAt": "2026-12-23T10:15:00.000Z",
+      "updatedAt": "2026-12-23T10:15:00.000Z"
+    },
+    {
+      "id": "prod-maharashtrian-belt-mangalsutra",
+      "name": "Maharashtrian Broad-Link Twin-Vati Mangalsutra Duo",
+      "categorySlug": "mangalsutra",
+      "secondaryCategories": [
+        "bridal-jewellery",
+        "traditional-jewellery",
+        "gold-jewellery"
+      ],
+      "description": "Wide belt-link handcrafted gold and black-bead bridal mangalsutras finished with circular carved vati.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "images": [
+        "/assets/catalog/dsc06500.jpg",
+        "/assets/catalog/dsc06492.jpg",
+        "/assets/catalog/dsc06493.jpg"
+      ],
+      "createdAt": "2026-12-23T10:16:00.000Z",
+      "updatedAt": "2026-12-23T10:16:00.000Z"
+    },
+    {
+      "id": "prod-beaded-gold-necklace-drops",
+      "name": "Beaded Gold Necklace & Drop Earrings Set",
+      "categorySlug": "necklace-sets",
+      "secondaryCategories": [
+        "gold-jewellery",
+        "daily-wear-jewellery"
+      ],
+      "description": "Balanced beaded gold collar featuring a triangular filigree pendant and petite matching earrings.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "images": [
+        "/assets/catalog/dsc06504.jpg"
+      ],
+      "createdAt": "2026-12-23T10:17:00.000Z",
+      "updatedAt": "2026-12-23T10:17:00.000Z"
+    },
+    {
+      "id": "prod-classic-gold-chain-trio",
+      "name": "Classic Everyday Gold Chain Trio",
+      "categorySlug": "chains",
+      "secondaryCategories": [
+        "gold-jewellery",
+        "daily-wear-jewellery"
+      ],
+      "description": "Three versatile textured gold chains suited for daily wear or pairing with family pendants.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "images": [
+        "/assets/catalog/dsc06509.jpg",
+        "/assets/catalog/dsc06511.jpg",
+        "/assets/catalog/dsc06513.jpg"
+      ],
+      "createdAt": "2026-12-23T10:18:00.000Z",
+      "updatedAt": "2026-12-23T10:18:00.000Z"
+    },
+    {
+      "id": "prod-broad-link-gold-chains",
+      "name": "Statement Broad-Link Gold Chain Collection",
+      "categorySlug": "chains",
+      "secondaryCategories": [
+        "gold-jewellery"
+      ],
+      "description": "Bold patterned gold link chains finished with satin and high-polish facets for men and women.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "images": [
+        "/assets/catalog/dsc06514.jpg",
+        "/assets/catalog/dsc06517.jpg"
+      ],
+      "createdAt": "2026-12-23T10:19:00.000Z",
+      "updatedAt": "2026-12-23T10:19:00.000Z"
+    },
+    {
+      "id": "prod-round-pendant-mangalsutra-pair",
+      "name": "Traditional Round-Pendant Gold Mangalsutra Pair",
+      "categorySlug": "mangalsutra",
+      "secondaryCategories": [
+        "gold-jewellery",
+        "traditional-jewellery",
+        "daily-wear-jewellery"
+      ],
+      "description": "Two graceful double-line black-bead mangalsutras anchored with finely carved circular gold pendants.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "images": [
+        "/assets/catalog/dsc06524.jpg",
+        "/assets/catalog/dsc06521.jpg"
+      ],
+      "createdAt": "2026-12-23T10:20:00.000Z",
+      "updatedAt": "2026-12-23T10:20:00.000Z"
+    },
+    {
+      "id": "prod-minimal-double-bead-mangalsutra",
+      "name": "Sleek Daily-Wear Double-Bead Mangalsutra Duo",
+      "categorySlug": "daily-wear-jewellery",
+      "secondaryCategories": [
+        "mangalsutra",
+        "gold-jewellery"
+      ],
+      "description": "Minimalist black-bead gold mangalsutra silhouettes crafted for effortless everyday comfort.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "images": [
+        "/assets/catalog/dsc06529.jpg",
+        "/assets/catalog/dsc06527.jpg"
+      ],
+      "createdAt": "2026-12-23T10:21:00.000Z",
+      "updatedAt": "2026-12-23T10:21:00.000Z"
+    },
+    {
+      "id": "prod-multistrand-leaf-pendant-chain",
+      "name": "Multi-Strand Gold Bead Chain with Leaf Pendant",
+      "categorySlug": "gold-jewellery",
+      "secondaryCategories": [
+        "chains",
+        "necklace-sets",
+        "traditional-jewellery"
+      ],
+      "description": "Three-layer gold beaded chain gracefully draped into a carved leaf-motif centerpiece pendant.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "images": [
+        "/assets/catalog/dsc06533.jpg",
+        "/assets/catalog/dsc06535.jpg"
+      ],
+      "createdAt": "2026-12-23T10:22:00.000Z",
+      "updatedAt": "2026-12-23T10:22:00.000Z"
+    },
+    {
+      "id": "prod-ornate-leaf-vati-mangalsutra",
+      "name": "Ornate Long Black-Bead Bridal Mangalsutra Duo",
+      "categorySlug": "mangalsutra",
+      "secondaryCategories": [
+        "bridal-jewellery",
+        "traditional-jewellery",
+        "gold-jewellery"
+      ],
+      "description": "Long traditional bridal mangalsutra duo featuring leaf-shaped twin gold vati on multi-row black-bead strands.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "images": [
+        "/assets/catalog/dsc06540.jpg",
+        "/assets/catalog/dsc06538.jpg"
+      ],
+      "createdAt": "2026-12-23T10:23:00.000Z",
+      "updatedAt": "2026-12-23T10:23:00.000Z"
+    },
+    {
+      "id": "prod-braided-heavy-gold-chains",
+      "name": "Thick Braided Gold Chain Pair",
+      "categorySlug": "chains",
+      "secondaryCategories": [
+        "gold-jewellery"
+      ],
+      "description": "Lustrous braided-link gold chains crafted for a rich, enduring silhouette on festive and formal occasions.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "images": [
+        "/assets/catalog/dsc06541.jpg",
+        "/assets/catalog/dsc06543.jpg"
+      ],
+      "createdAt": "2026-12-23T10:24:00.000Z",
+      "updatedAt": "2026-12-23T10:24:00.000Z"
+    },
+    {
+      "id": "prod-strip-pattern-mangalsutra-set",
+      "name": "Handcrafted Geometric-Link Mangalsutra Collection",
+      "categorySlug": "mangalsutra",
+      "secondaryCategories": [
+        "gold-jewellery",
+        "traditional-jewellery"
+      ],
+      "description": "Five ornate rectangular-pattern gold and black-bead mangalsutra chains in coordinated traditional finishes.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "images": [
+        "/assets/catalog/dsc06556.jpg",
+        "/assets/catalog/dsc06552.jpg",
+        "/assets/catalog/dsc06555.jpg"
+      ],
+      "createdAt": "2026-12-23T10:25:00.000Z",
+      "updatedAt": "2026-12-23T10:25:00.000Z"
+    },
+    {
+      "id": "prod-box-link-gold-mangalsutra",
+      "name": "Modern Gold Box-Link Mangalsutra & Chain Assortment",
+      "categorySlug": "daily-wear-jewellery",
+      "secondaryCategories": [
+        "chains",
+        "mangalsutra",
+        "gold-jewellery"
+      ],
+      "description": "Slim, contemporary box-link gold chains interwoven with delicate black beads for everyday refinement.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "images": [
+        "/assets/catalog/dsc06561.jpg",
+        "/assets/catalog/dsc06558.jpg",
+        "/assets/catalog/dsc06564.jpg",
+        "/assets/catalog/dsc06565.jpg"
+      ],
+      "createdAt": "2026-12-23T10:26:00.000Z",
+      "updatedAt": "2026-12-23T10:26:00.000Z"
+    },
+    {
+      "id": "prod-diamond-cut-tennis-chains",
+      "name": "White & Gold Stone-Accented Slim Chains",
+      "categorySlug": "diamond-jewellery",
+      "secondaryCategories": [
+        "chains",
+        "daily-wear-jewellery",
+        "gold-jewellery"
+      ],
+      "description": "Slim white-and-gold stone-accented chains offering refined sparkle for festive and modern styling.",
+      "metalType": "Gold (Stone-Set)",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "images": [
+        "/assets/catalog/dsc06579.jpg",
+        "/assets/catalog/dsc06582.jpg",
+        "/assets/catalog/dsc06583.jpg"
+      ],
+      "createdAt": "2026-12-23T10:27:00.000Z",
+      "updatedAt": "2026-12-23T10:27:00.000Z"
+    },
+    {
+      "id": "prod-two-tone-gold-bangles",
+      "name": "Delicate Two-Tone Gold & Stone Bangles",
+      "categorySlug": "bangles",
+      "secondaryCategories": [
+        "gold-jewellery",
+        "daily-wear-jewellery",
+        "diamond-jewellery"
+      ],
+      "description": "Slender open-cuff and hinged gold bracelets accented with delicate white stone sparkle.",
+      "metalType": "Gold",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "images": [
+        "/assets/catalog/dsc06589.jpg",
+        "/assets/catalog/dsc06586.jpg"
+      ],
+      "createdAt": "2026-12-23T10:28:00.000Z",
+      "updatedAt": "2026-12-23T10:28:00.000Z"
+    },
+    {
+      "id": "prod-silver-rhodium-stone-bracelets",
+      "name": "Modern Stone-Studded Silver-Toned Bracelets",
+      "categorySlug": "silver-jewellery",
+      "secondaryCategories": [
+        "diamond-jewellery",
+        "bangles",
+        "daily-wear-jewellery"
+      ],
+      "description": "Sleek contemporary silver-toned hinged bracelets lined with delicate shimmering stones.",
+      "metalType": "Silver",
+      "weight": "",
+      "purity": "",
+      "price": "",
+      "available": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "images": [
+        "/assets/catalog/dsc06593.jpg",
+        "/assets/catalog/dsc06591.jpg"
+      ],
+      "createdAt": "2026-12-23T10:29:00.000Z",
+      "updatedAt": "2026-12-23T10:29:00.000Z"
+    }
+  ],
+  "banners": [
+    {
+      "id": "banner-bridal-2026",
+      "title": "Timeless Elegance. Forever Yours.",
+      "subtitle": "Discover 916 BIS hallmarked gold, bridal necklace sets, antique & temple artistry, and contemporary rings at Uttambhagya Jewellers, Manchar.",
+      "ctaLabel": "Explore Collection",
+      "ctaLink": "/collections",
+      "imageUrl": "/assets/aistudio/WhatsApp_Image_2026-12-11_at_3.51.59_PM_a0cad076.jpeg",
+      "active": true,
+      "createdAt": "2026-12-11T10:00:00.000Z"
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gal-storefront",
+      "imageUrl": "/assets/aistudio/WhatsApp_Image_2026-12-11_at_3.51.57_PM__1__c0a754f5.jpeg",
+      "caption": "Uttambhagya Jewellers Showroom, Bazar Peth, Manchar",
+      "tag": "Showroom",
+      "createdAt": "2026-12-11T10:00:00.000Z"
+    },
+    {
+      "id": "gal-necklace",
+      "imageUrl": "/assets/aistudio/WhatsApp_Image_2026-12-11_at_3.51.59_PM_a0cad076.jpeg",
+      "caption": "Handcrafted Bridal Necklace Set with Matching Earrings",
+      "tag": "Bridal",
+      "createdAt": "2026-12-11T10:05:00.000Z"
+    },
+    {
+      "id": "gal-band-ring",
+      "imageUrl": "/assets/aistudio/WhatsApp_Image_2026-12-11_at_3.51.58_PM_d1b969e9.jpeg",
+      "caption": "Sculpted Matte & Mirror Finish Gold Band",
+      "tag": "Rings",
+      "createdAt": "2026-12-11T10:10:00.000Z"
+    },
+    {
+      "id": "gal-solitaire-ring",
+      "imageUrl": "/assets/aistudio/WhatsApp_Image_2026-12-11_at_3.51.58_PM__1__01cc5eb5.jpeg",
+      "caption": "Two-Tone Solitaire Crossover Ring",
+      "tag": "Rings",
+      "createdAt": "2026-12-11T10:15:00.000Z"
+    },
+    {
+      "id": "gal-flyer",
+      "imageUrl": "/assets/aistudio/WhatsApp_Image_2026-12-11_at_9.49.00_PM_374832a6.jpeg",
+      "caption": "Suvarna Vruddhi Monthly Gold Savings Plan & 916 Hallmark Guarantee",
+      "tag": "Suvarna Vruddhi",
+      "createdAt": "2026-12-11T10:20:00.000Z"
+    },
+    {
+      "id": "gal-banner",
+      "imageUrl": "/assets/aistudio/WhatsApp_Image_2026-12-11_at_3.51.57_PM_388f9551.jpeg",
+      "caption": "Uttambhagya Jewellers — Bazar Peth, Chawdi Chowk, Manchar",
+      "tag": "Identity",
+      "createdAt": "2026-12-11T10:25:00.000Z"
+    },
+    {
+      "id": "gal-mangalsutra-emerald",
+      "imageUrl": "/assets/catalog/dsc06367.jpg",
+      "caption": "Emerald-Beaded Dual-Vati Gold Mangalsutra",
+      "tag": "Mangalsutra",
+      "createdAt": "2026-12-23T10:00:00.000Z"
+    },
+    {
+      "id": "gal-royal-choker",
+      "imageUrl": "/assets/catalog/dsc06387.jpg",
+      "caption": "Royal Bridal Choker, Earrings & Bangle Ensemble",
+      "tag": "Bridal",
+      "createdAt": "2026-12-23T10:01:00.000Z"
+    },
+    {
+      "id": "gal-temple-necklace",
+      "imageUrl": "/assets/catalog/dsc06480.jpg",
+      "caption": "Traditional Temple Gold Necklace & Jhumka Set",
+      "tag": "Temple Craft",
+      "createdAt": "2026-12-23T10:02:00.000Z"
+    },
+    {
+      "id": "gal-antique-haar",
+      "imageUrl": "/assets/catalog/dsc06490.jpg",
+      "caption": "Antique Layered Gold Haar & Bell Jhumka Set",
+      "tag": "Traditional",
+      "createdAt": "2026-12-23T10:03:00.000Z"
+    },
+    {
+      "id": "gal-ruby-earrings",
+      "imageUrl": "/assets/catalog/dsc06438.jpg",
+      "caption": "Ruby-Stone Gold Chandbali Drop Earrings",
+      "tag": "Earrings",
+      "createdAt": "2026-12-23T10:04:00.000Z"
+    },
+    {
+      "id": "gal-two-tone-bangles",
+      "imageUrl": "/assets/catalog/dsc06589.jpg",
+      "caption": "Delicate Two-Tone Gold & Stone Bangles",
+      "tag": "Bangles",
+      "createdAt": "2026-12-23T10:05:00.000Z"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "test-1",
+      "customerName": "Kulkarni Family",
+      "location": "Manchar, Ambegaon",
+      "occasion": "Bridal Trousseau",
+      "quote": "Transparent billing, 916 hallmark assurance, and patient guidance while choosing wedding ornaments. Every visit feels warm and trustworthy.",
+      "createdAt": "2026-12-11T10:00:00.000Z"
+    },
+    {
+      "id": "test-2",
+      "customerName": "Deshmukh Family",
+      "location": "Narayangaon, Pune",
+      "occasion": "Suvarna Vruddhi Plan",
+      "quote": "The Suvarna Vruddhi monthly savings plan made it effortless to plan our festive gold purchase, and their exchange policy has zero hidden deductions.",
+      "createdAt": "2026-12-11T10:05:00.000Z"
+    },
+    {
+      "id": "test-3",
+      "customerName": "Patil Family",
+      "location": "Manchar, Pune",
+      "occasion": "Engagement & Gifts",
+      "quote": "Thoughtful collection of both traditional temple styles and sleek modern rings right here in Bazar Peth, Chawdi Chowk.",
+      "createdAt": "2026-12-11T10:10:00.000Z"
+    }
+  ],
+  "storeInfo": {
+    "brandName": "Uttambhagya Jewellers",
+    "marathiName": "उत्तमभाग्य ज्वेलर्स",
+    "proprietorLine": "M/s. Dineshkumar Uttamchand Samdadiya (आंदुशेठची नवी पेढी)",
+    "tagline": "Every Occasion Deserves a Touch of Gold.",
+    "announcementText": "916 BIS Hallmarked Gold · Zero Deduction on Exchange · Suvarna Vruddhi 12+1 Monthly Gold Plan · Manchar, Pune",
+    "addressLine1": "Bazar Peth, Chawdi Chowk, Manchar",
+    "addressLine2": "Tal. Ambegaon, Dist. Pune, Maharashtra 410503",
+    "marathiAddress": "बाजारपेठ, चावडी चौक, मु. पो. मंचर, ता. आंबेगाव, जि. पुणे",
+    "phones": [
+      "9762971896",
+      "8329328051"
+    ],
+    "whatsappNumber": "919762971896",
+    "email": "contact@uttambhagyajewellers.example",
+    "instagramHandle": "@uttambhagya_jewellers",
+    "instagramUrl": "https://www.instagram.com/",
+    "businessHours": "Tuesday – Sunday: 10:00 AM – 8:30 PM (Editable in Admin)",
+    "mapLat": 19.0044,
+    "mapLng": 73.9437,
+    "storefrontImage": "/assets/aistudio/WhatsApp_Image_2026-12-11_at_3.51.57_PM__1__c0a754f5.jpeg",
+    "bannerImage": "/assets/aistudio/WhatsApp_Image_2026-12-11_at_3.51.57_PM_388f9551.jpeg",
+    "flyerImage": "/assets/aistudio/WhatsApp_Image_2026-12-11_at_9.49.00_PM_374832a6.jpeg",
+    "about": {
+      "shopHistory": "Rooted in the trusted lineage of Andusheth's family jewellery house (आंदुशेठची नवी पेढी), Uttambhagya Jewellers — M/s. Dineshkumar Uttamchand Samdadiya — serves families across Manchar, Ambegaon, and Pune district from our showroom at Bazar Peth, Chawdi Chowk. (Editable in Admin Dashboard)",
+      "founderIntro": "Led by M/s. Dineshkumar Uttamchand Samdadiya, our showroom is built on personal accountability, honest guidance, and warm hospitality for every family that steps through our doors. (Editable in Admin Dashboard)",
+      "brandPhilosophy": "Every Occasion Deserves a Touch of Gold. We believe buying jewellery is a deeply personal milestone—guided by clear purity standards, 916 BIS hallmarking, and fair, zero-deduction exchange practices.",
+      "craftsmanship": "From heritage antique and temple jewellery to refined bridal necklace sets and modern daily-wear rings, every piece is selected for balanced proportions, secure stone setting, and lasting finish.",
+      "customerRelationships": "Through personalized consultations and our Suvarna Vruddhi Yojana (12 monthly installments with 1 bonus installment from our showroom), we help families celebrate life's moments with peace of mind."
+    }
+  },
+  "enquiries": [],
+  "adminPasscodeHash": "cd15212b5e7f7396741b28f301242176:25a82383618137dbce776ef1daae1b801b392f4b8c432d590751797da722a082cb22d75fa7211fa0bf7e7c1c7beb499a01507b40d39e6ceac442c4f668bd930f"
+}
