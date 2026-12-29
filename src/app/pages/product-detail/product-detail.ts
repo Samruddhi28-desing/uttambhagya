@@ -1,4 +1,5 @@
 import {ChangeDetectionStrategy, Component, computed, inject, OnInit, signal} from '@angular/core';
+import {toSignal} from '@angular/core/rxjs-interop';
 import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatIconModule} from '@angular/material/icon';
 import {ActivatedRoute, RouterLink} from '@angular/router';
@@ -245,14 +246,34 @@ import {StoreService} from '../../services/store';
               </p>
 
               @if (enquirySent()) {
-                <div class="mt-4 bg-[#F4F6F3] border border-[#BA9449] p-4 text-sm text-[#0F2420]">
-                  <p class="font-semibold text-[#135347]">Enquiry Received</p>
-                  <p class="mt-1 text-xs text-[#0F2420]/75">
-                    Thank you. Our showroom team will contact you shortly regarding {{ item.name }}.
-                  </p>
+                <div class="mt-4 bg-[#F4F6F3] border border-[#BA9449] p-4 text-sm text-[#0F2420] space-y-3">
+                  <div>
+                    <p class="font-semibold text-[#135347]">Enquiry Ready on WhatsApp</p>
+                    <p class="mt-1 text-xs text-[#0F2420]/75">
+                      Tap below if WhatsApp did not open automatically regarding {{ item.name }}.
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    <a
+                      [href]="lastSubmittedWhatsappUrl()"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-[#135347] text-white hover:bg-[#0C3A31] transition-colors"
+                    >
+                      <mat-icon class="!text-[15px]">chat</mat-icon>
+                      <span>Open WhatsApp</span>
+                    </a>
+                    <button
+                      type="button"
+                      (click)="enquirySent.set(false)"
+                      class="px-3 py-2 text-xs font-medium border border-[#0F2420]/20 text-[#0F2420] cursor-pointer"
+                    >
+                      Edit Enquiry
+                    </button>
+                  </div>
                 </div>
               } @else {
-                <form [formGroup]="enquiryForm" (ngSubmit)="submitEnquiry()" class="mt-4 space-y-3">
+                <form [formGroup]="enquiryForm" class="mt-4 space-y-3">
                   <div>
                     <input
                       type="text"
@@ -280,13 +301,16 @@ import {StoreService} from '../../services/store';
                   @if (enquiryError()) {
                     <p class="text-xs text-[#135347]">{{ enquiryError() }}</p>
                   }
-                  <button
-                    type="submit"
-                    [disabled]="submitting()"
-                    class="w-full py-3 text-xs font-semibold uppercase tracking-wider bg-[#0F2420] text-white hover:bg-[#135347] disabled:opacity-50 transition-colors cursor-pointer"
+                  <a
+                    [href]="productFormWhatsappUrl()"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    (click)="submitEnquiryViaWhatsapp($event)"
+                    class="w-full inline-flex items-center justify-center gap-2 py-3 text-xs font-semibold uppercase tracking-wider bg-[#135347] text-white hover:bg-[#0C3A31] transition-colors gold-shimmer-btn cursor-pointer"
                   >
-                    {{ submitting() ? 'Sending...' : 'Request Showroom Callback' }}
-                  </button>
+                    <mat-icon class="!text-[16px]">chat</mat-icon>
+                    <span>Send Enquiry on WhatsApp</span>
+                  </a>
                 </form>
               }
             </div>
@@ -363,14 +387,18 @@ export class ProductDetailPage implements OnInit {
   readonly selectedImageIdx = signal<number>(0);
   readonly mainImgError = signal<boolean>(false);
   readonly zoomOpen = signal<boolean>(false);
-  readonly submitting = signal<boolean>(false);
   readonly enquirySent = signal<boolean>(false);
   readonly enquiryError = signal<string>('');
+  readonly lastSubmittedWhatsappUrl = signal<string>('');
 
   readonly enquiryForm = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(2)]],
     phone: ['', [Validators.required, Validators.minLength(7)]],
     message: ['I would like to know more about this piece.', [Validators.required]],
+  });
+
+  private readonly enquiryFormValues = toSignal(this.enquiryForm.valueChanges, {
+    initialValue: this.enquiryForm.getRawValue(),
   });
 
   readonly product = computed(() => this.store.getProductById(this.productId()));
@@ -396,6 +424,19 @@ export class ProductDetailPage implements OnInit {
         ? `Namaste Uttambhagya Jewellers, I am interested in "${item.name}" (${this.categoryName()}). Could you share weight and current price details?`
         : undefined,
     );
+  });
+
+  readonly productFormWhatsappUrl = computed(() => {
+    const item = this.product();
+    const val = this.enquiryFormValues();
+    const lines = [
+      'Namaste Uttambhagya Jewellers,',
+      item ? `Product Enquiry: ${item.name} (${this.categoryName()})` : 'Product Enquiry:',
+      val.name ? `Name: ${val.name.trim()}` : '',
+      val.phone ? `Phone: ${val.phone.trim()}` : '',
+      val.message ? `Message: ${val.message.trim()}` : '',
+    ].filter(Boolean);
+    return this.store.buildWhatsAppUrl(lines.join('\n'));
   });
 
   ngOnInit(): void {
@@ -434,28 +475,29 @@ export class ProductDetailPage implements OnInit {
     this.mainImgError.set(false);
   }
 
-  async submitEnquiry(): Promise<void> {
+  submitEnquiryViaWhatsapp(event: MouseEvent): void {
     if (this.enquiryForm.invalid) {
+      event.preventDefault();
+      this.enquiryForm.markAllAsTouched();
       this.enquiryError.set('Please enter your name, phone number, and message.');
       return;
     }
     const item = this.product();
-    this.submitting.set(true);
+    const val = this.enquiryForm.getRawValue();
     this.enquiryError.set('');
-    try {
-      const val = this.enquiryForm.getRawValue();
-      await this.store.submitEnquiry({
+    this.lastSubmittedWhatsappUrl.set(this.productFormWhatsappUrl());
+    this.enquirySent.set(true);
+
+    void this.store
+      .submitEnquiry({
         name: val.name,
         phone: val.phone,
         productId: item?.id,
         productName: item?.name,
         message: val.message,
+      })
+      .catch(() => {
+        // WhatsApp remains the primary submission channel
       });
-      this.enquirySent.set(true);
-    } catch {
-      this.enquiryError.set('Could not send enquiry right now. Please reach us via WhatsApp.');
-    } finally {
-      this.submitting.set(false);
-    }
   }
 }

@@ -5,6 +5,12 @@ import {Router, RouterLink, RouterLinkActive} from '@angular/router';
 import {StoreService} from '../../services/store';
 import {BrandLotus} from '../brand-lotus/brand-lotus';
 
+interface NavLinkItem {
+  label: string;
+  route: string;
+  exact?: boolean;
+}
+
 @Component({
   selector: 'app-navbar',
   imports: [RouterLink, RouterLinkActive, MatIconModule, ReactiveFormsModule, BrandLotus],
@@ -28,58 +34,42 @@ import {BrandLotus} from '../brand-lotus/brand-lotus';
     }
 
     <header class="sticky top-0 z-40 bg-[#F4F6F3]/95 backdrop-blur-md border-b border-[#0F2420]/10">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div class="mx-auto max-w-[1440px] px-3 sm:px-5 lg:px-8 h-16 flex items-center justify-between gap-3 lg:gap-6">
         <!-- Zone 1: Single-line Brand Wordmark -->
         <a
           routerLink="/"
-          class="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BA9449]"
+          class="flex items-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BA9449]"
         >
-          <app-brand-lotus [size]="38" />
-          <span class="font-editorial text-xl sm:text-2xl font-semibold tracking-tight text-[#0F2420]">
+          <app-brand-lotus [size]="36" />
+          <span class="font-editorial text-lg lg:text-xl xl:text-2xl font-semibold tracking-tight text-[#0F2420]">
             Uttambhagya Jewellers
           </span>
         </a>
 
-        <!-- Zone 2: Concise single-line navigation links -->
-        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-[#0F2420]/80" aria-label="Main navigation">
-          <a
-            routerLink="/"
-            routerLinkActive="text-[#135347] nav-active"
-            [routerLinkActiveOptions]="{exact: true}"
-            class="nav-silk-link py-1 hover:text-[#135347] transition-colors whitespace-nowrap shrink-0"
-          >
-            Home
-          </a>
-          <a
-            routerLink="/collections"
-            routerLinkActive="text-[#135347] nav-active"
-            class="nav-silk-link py-1 hover:text-[#135347] transition-colors whitespace-nowrap shrink-0"
-          >
-            Collections
-          </a>
-          <a
-            routerLink="/about"
-            routerLinkActive="text-[#135347] nav-active"
-            class="nav-silk-link py-1 hover:text-[#135347] transition-colors whitespace-nowrap shrink-0"
-          >
-            About
-          </a>
-          <a
-            routerLink="/contact"
-            routerLinkActive="text-[#135347] nav-active"
-            class="nav-silk-link py-1 hover:text-[#135347] transition-colors whitespace-nowrap shrink-0"
-          >
-            Contact
-          </a>
+        <!-- Zone 2: All Page Names Directly Inside Header Bar -->
+        <nav
+          class="hidden md:flex flex-1 min-w-0 items-center justify-center gap-3 lg:gap-4 xl:gap-6 overflow-x-auto no-scrollbar text-[12px] lg:text-[13px] font-medium tracking-wide text-[#0F2420]/80 px-2"
+          aria-label="Main navigation"
+        >
+          @for (item of navLinks; track item.route) {
+            <a
+              [routerLink]="item.route"
+              routerLinkActive="text-[#135347] nav-active font-semibold"
+              [routerLinkActiveOptions]="{exact: item.exact === true}"
+              class="nav-silk-link py-1.5 hover:text-[#135347] transition-colors whitespace-nowrap shrink-0"
+            >
+              {{ item.label }}
+            </a>
+          }
         </nav>
 
-        <!-- Zone 3: Search trigger + Primary CTA + Mobile Menu -->
-        <div class="flex items-center gap-2.5 shrink-0">
+        <!-- Zone 3: Search trigger + WhatsApp CTA + Mobile Menu -->
+        <div class="flex items-center gap-2 shrink-0">
           <button
             type="button"
             (click)="toggleSearch()"
             aria-label="Search jewellery"
-            class="inline-flex items-center justify-center w-10 h-10 text-[#0F2420]/80 hover:text-[#135347] transition-colors cursor-pointer"
+            class="inline-flex items-center justify-center w-9 h-9 text-[#0F2420]/80 hover:text-[#135347] transition-colors cursor-pointer"
           >
             <mat-icon class="!text-[20px]">{{ searchOpen() ? 'close' : 'search' }}</mat-icon>
           </button>
@@ -88,7 +78,7 @@ import {BrandLotus} from '../brand-lotus/brand-lotus';
             [href]="whatsappHref()"
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold tracking-wide bg-[#135347] text-white hover:bg-[#0C3A31] transition-colors whitespace-nowrap shrink-0 gold-shimmer-btn"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold tracking-wide bg-[#135347] text-white hover:bg-[#0C3A31] transition-colors whitespace-nowrap shrink-0 gold-shimmer-btn"
           >
             <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">chat</mat-icon>
             <span>WhatsApp</span>
@@ -98,7 +88,7 @@ import {BrandLotus} from '../brand-lotus/brand-lotus';
             type="button"
             (click)="mobileMenuOpen.set(!mobileMenuOpen())"
             aria-label="Toggle navigation menu"
-            class="lg:hidden inline-flex items-center justify-center w-11 h-11 text-[#0F2420] cursor-pointer"
+            class="md:hidden inline-flex items-center justify-center w-10 h-10 text-[#0F2420] cursor-pointer"
           >
             <mat-icon>{{ mobileMenuOpen() ? 'close' : 'menu' }}</mat-icon>
           </button>
@@ -129,41 +119,21 @@ import {BrandLotus} from '../brand-lotus/brand-lotus';
       <!-- Mobile Navigation Drawer -->
       @if (mobileMenuOpen()) {
         <nav
-          class="animate-reveal lg:hidden border-t border-[#0F2420]/10 bg-[#F4F6F3] px-4 py-4 space-y-1"
+          class="animate-reveal md:hidden border-t border-[#0F2420]/10 bg-[#F4F6F3] px-4 py-4 space-y-1 max-h-[80vh] overflow-y-auto"
           aria-label="Mobile navigation"
         >
-          <a
-            routerLink="/"
-            (click)="mobileMenuOpen.set(false)"
-            class="flex items-center justify-between py-3 px-2 text-sm font-medium text-[#0F2420] border-b border-[#0F2420]/8"
-          >
-            <span>Home</span>
-            <mat-icon class="!text-[18px] text-[#BA9449]">chevron_right</mat-icon>
-          </a>
-          <a
-            routerLink="/collections"
-            (click)="mobileMenuOpen.set(false)"
-            class="flex items-center justify-between py-3 px-2 text-sm font-medium text-[#0F2420] border-b border-[#0F2420]/8"
-          >
-            <span>Collections (12 Categories)</span>
-            <mat-icon class="!text-[18px] text-[#BA9449]">chevron_right</mat-icon>
-          </a>
-          <a
-            routerLink="/about"
-            (click)="mobileMenuOpen.set(false)"
-            class="flex items-center justify-between py-3 px-2 text-sm font-medium text-[#0F2420] border-b border-[#0F2420]/8"
-          >
-            <span>About Us</span>
-            <mat-icon class="!text-[18px] text-[#BA9449]">chevron_right</mat-icon>
-          </a>
-          <a
-            routerLink="/contact"
-            (click)="mobileMenuOpen.set(false)"
-            class="flex items-center justify-between py-3 px-2 text-sm font-medium text-[#0F2420] border-b border-[#0F2420]/8"
-          >
-            <span>Contact & Location</span>
-            <mat-icon class="!text-[18px] text-[#BA9449]">chevron_right</mat-icon>
-          </a>
+          @for (item of navLinks; track item.route) {
+            <a
+              [routerLink]="item.route"
+              routerLinkActive="text-[#135347] font-semibold"
+              [routerLinkActiveOptions]="{exact: item.exact === true}"
+              (click)="mobileMenuOpen.set(false)"
+              class="flex items-center justify-between py-2.5 px-2 text-sm font-medium text-[#0F2420] border-b border-[#0F2420]/8"
+            >
+              <span>{{ item.label }}</span>
+              <mat-icon class="!text-[18px] text-[#BA9449]">chevron_right</mat-icon>
+            </a>
+          }
           <div class="pt-3">
             <a
               [href]="whatsappHref()"
@@ -188,6 +158,18 @@ export class Navbar {
   readonly searchOpen = signal(false);
   readonly mobileMenuOpen = signal(false);
   readonly searchControl = new FormControl('', {nonNullable: true});
+
+  readonly navLinks: NavLinkItem[] = [
+    {label: 'Home', route: '/', exact: true},
+    {label: 'About', route: '/about'},
+    {label: 'Collections', route: '/collections'},
+    {label: 'Featured', route: '/featured'},
+    {label: 'Why Us', route: '/why-us'},
+    {label: 'Gallery', route: '/gallery'},
+    {label: 'Reviews', route: '/testimonials'},
+    {label: 'Location', route: '/location'},
+    {label: 'Contact', route: '/contact'},
+  ];
 
   readonly whatsappHref = computed(() => this.store.buildWhatsAppUrl());
 

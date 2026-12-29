@@ -166,6 +166,12 @@ import {StoreService} from '../../services/store';
                   Explore Collections
                 </a>
                 <a
+                  routerLink="/location"
+                  class="px-5 py-2.5 text-xs font-semibold border border-white/30 text-white hover:border-[#BA9449] transition-colors"
+                >
+                  View Map
+                </a>
+                <a
                   [href]="whatsappHref()"
                   target="_blank"
                   rel="noopener noreferrer"

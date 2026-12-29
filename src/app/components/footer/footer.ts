@@ -105,13 +105,38 @@ import {BrandLotus} from '../brand-lotus/brand-lotus';
                 </a>
               </li>
               <li>
+                <a routerLink="/featured" class="hover:text-[#BA9449] transition-colors">
+                  Featured & Best Sellers
+                </a>
+              </li>
+              <li>
+                <a routerLink="/why-us" class="hover:text-[#BA9449] transition-colors">
+                  Why Choose Us
+                </a>
+              </li>
+              <li>
+                <a routerLink="/gallery" class="hover:text-[#BA9449] transition-colors">
+                  Showroom Gallery
+                </a>
+              </li>
+              <li>
+                <a routerLink="/testimonials" class="hover:text-[#BA9449] transition-colors">
+                  Customer Testimonials
+                </a>
+              </li>
+              <li>
                 <a routerLink="/about" class="hover:text-[#BA9449] transition-colors">
-                  Our Story & Trust
+                  About Our Story
+                </a>
+              </li>
+              <li>
+                <a routerLink="/location" class="hover:text-[#BA9449] transition-colors">
+                  Location & Map
                 </a>
               </li>
               <li>
                 <a routerLink="/contact" class="hover:text-[#BA9449] transition-colors">
-                  Directions & Enquiry Form
+                  Contact & Enquiry Form
                 </a>
               </li>
             </ul>

@@ -1,33 +1,37 @@
 import {ChangeDetectionStrategy, Component, computed, inject, OnInit, signal} from '@angular/core';
+import {toSignal} from '@angular/core/rxjs-interop';
 import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatIconModule} from '@angular/material/icon';
-import {ShowroomMap} from '../../components/showroom-map/showroom-map';
+import {RouterLink} from '@angular/router';
+import {ScrollReveal} from '../../directives/scroll-reveal';
 import {SeoService} from '../../services/seo';
 import {StoreService} from '../../services/store';
 
 @Component({
   selector: 'app-contact',
-  imports: [MatIconModule, ReactiveFormsModule, ShowroomMap],
+  imports: [MatIconModule, ReactiveFormsModule, RouterLink, ScrollReveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="bg-[#0F2420] text-[#F4F6F3] border-b border-[#BA9449]/25">
       <div class="animate-reveal mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
-        <p class="text-xs uppercase tracking-[0.22em] text-[#BA9449] font-medium">
-          Showroom Contact & Directions
-        </p>
+        <div class="flex items-center gap-2 text-xs text-[#DBC187]">
+          <a routerLink="/" class="hover:underline">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Contact</span>
+        </div>
         <h1 class="mt-3 font-editorial text-4xl sm:text-5xl font-semibold text-white">
-          Visit Uttambhagya Jewellers
+          Contact Uttambhagya Jewellers
         </h1>
         <p class="mt-3 max-w-2xl text-sm sm:text-base text-[#F4F6F3]/75">
-          We welcome you to our Manchar showroom for bridal consultations, custom gold orders, Suvarna Vruddhi plans, and jewellery enquiries.
+          Fill in your enquiry below and send it straight to our Manchar showroom team on WhatsApp for quick replies on designs, weights, gold rates, and custom orders.
         </p>
       </div>
     </section>
 
     <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        <!-- Contact Details & Map -->
-        <div class="lg:col-span-7 space-y-8">
+      <div appScrollReveal class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Contact Details & Location Link -->
+        <div class="lg:col-span-6 space-y-6">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div class="bg-white border border-[#0F2420]/10 p-6">
               <div class="flex items-center gap-2 text-[#135347]">
@@ -49,7 +53,7 @@ import {StoreService} from '../../services/store';
             <div class="bg-white border border-[#0F2420]/10 p-6">
               <div class="flex items-center gap-2 text-[#135347]">
                 <mat-icon class="!text-[20px]">call</mat-icon>
-                <h2 class="text-xs font-semibold uppercase tracking-wider">Phone & WhatsApp</h2>
+                <h2 class="text-xs font-semibold uppercase tracking-wider">Phone & Hours</h2>
               </div>
               <div class="mt-3 space-y-1.5 text-sm tabular-nums">
                 @for (phone of store.storeInfo().phones; track phone) {
@@ -70,61 +74,102 @@ import {StoreService} from '../../services/store';
             </div>
           </div>
 
-          <!-- Interactive Google Map -->
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <h2 class="font-editorial text-2xl font-semibold text-[#0F2420]">
-                Showroom Location Map
+          <!-- Link to dedicated Location Map tab -->
+          <div class="card-silk bg-white border border-[#0F2420]/10 p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-[#135347] font-semibold">
+                Interactive Map
+              </p>
+              <h2 class="mt-1.5 font-editorial text-2xl font-semibold text-[#0F2420]">
+                Find Our Showroom on the Map
               </h2>
+              <p class="mt-2 text-sm text-[#0F2420]/70">
+                View our exact location at Bazar Peth, Chawdi Chowk, Manchar and get turn-by-turn directions in our dedicated Location tab.
+              </p>
+            </div>
+            <a
+              routerLink="/location"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold uppercase tracking-wider bg-[#0F2420] text-white hover:bg-[#135347] transition-colors whitespace-nowrap shrink-0"
+            >
+              <mat-icon class="!text-[16px]">map</mat-icon>
+              <span>Open Location Tab</span>
+            </a>
+          </div>
+
+          <div class="bg-[#135347] text-[#F4F6F3] p-7 border border-[#BA9449]/30">
+            <p class="text-xs uppercase tracking-[0.2em] text-[#DBC187] font-medium">
+              Direct Showroom Assistance
+            </p>
+            <h2 class="mt-2 font-editorial text-2xl font-semibold text-white">
+              Prefer a Quick Call or Chat?
+            </h2>
+            <p class="mt-2 text-sm text-[#F4F6F3]/80">
+              Speak directly with our showroom team for live gold rates, Suvarna Vruddhi plans, and bridal appointment timings.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-3">
               <a
-                [href]="directionsUrl()"
+                [href]="whatsappHref()"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#135347] hover:underline"
+                class="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold uppercase tracking-wider bg-[#BA9449] text-[#0F2420] hover:bg-[#DBC187] transition-colors gold-shimmer-btn"
               >
-                <mat-icon class="!text-[16px]">directions</mat-icon>
-                <span>Open Directions in Google Maps</span>
+                <mat-icon class="!text-[16px]">chat</mat-icon>
+                <span>Open WhatsApp</span>
+              </a>
+              <a
+                [href]="'tel:+91' + (store.storeInfo().phones[0] || '9762971896')"
+                class="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold uppercase tracking-wider border border-[#DBC187]/50 text-[#F4F6F3] hover:border-[#DBC187] transition-colors"
+              >
+                <mat-icon class="!text-[16px]">call</mat-icon>
+                <span>Call Showroom</span>
               </a>
             </div>
-            <app-showroom-map
-              [lat]="store.storeInfo().mapLat"
-              [lng]="store.storeInfo().mapLng"
-              [label]="store.storeInfo().brandName"
-              [address]="store.storeInfo().addressLine1 + ', ' + store.storeInfo().addressLine2"
-            />
           </div>
         </div>
 
-        <!-- Contact Enquiry Form -->
-        <div class="lg:col-span-5 bg-white border border-[#0F2420]/10 p-7 sm:p-9">
+        <!-- WhatsApp Enquiry Form -->
+        <div class="lg:col-span-6 bg-white border border-[#0F2420]/10 p-7 sm:p-9">
           <p class="text-xs uppercase tracking-[0.2em] text-[#135347] font-semibold">
-            Direct Message
+            WhatsApp Enquiry Form
           </p>
           <h2 class="mt-2 font-editorial text-3xl font-semibold text-[#0F2420]">
-            Send an Enquiry
+            Send Your Enquiry via WhatsApp
           </h2>
           <p class="mt-2 text-sm text-[#0F2420]/70">
-            Have a question about bridal sets, custom designs, or the Suvarna Vruddhi monthly plan? Write to us below.
+            Enter your details below. Tapping the WhatsApp button opens a pre-filled message ready to send to our Manchar showroom.
           </p>
 
           @if (submitted()) {
-            <div class="mt-6 bg-[#F4F6F3] border border-[#BA9449] p-5">
-              <p class="font-editorial text-xl font-semibold text-[#135347]">
-                Thank You for Reaching Out
-              </p>
-              <p class="mt-2 text-sm text-[#0F2420]/80">
-                Your enquiry has been saved for our Manchar showroom team. For immediate assistance, you can also message us directly on WhatsApp.
-              </p>
-              <button
-                type="button"
-                (click)="submitted.set(false)"
-                class="mt-4 text-xs font-semibold text-[#135347] underline cursor-pointer"
-              >
-                Send another message
-              </button>
+            <div class="mt-6 bg-[#F4F6F3] border border-[#BA9449] p-6 space-y-4">
+              <div>
+                <p class="font-editorial text-2xl font-semibold text-[#135347]">
+                  Enquiry Ready on WhatsApp
+                </p>
+                <p class="mt-2 text-sm text-[#0F2420]/80">
+                  We have prepared your enquiry for WhatsApp. If WhatsApp did not open automatically, tap the button below.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <a
+                  [href]="lastSubmittedUrl()"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold uppercase tracking-wider bg-[#135347] text-white hover:bg-[#0C3A31] transition-colors gold-shimmer-btn"
+                >
+                  <mat-icon class="!text-[16px]">chat</mat-icon>
+                  <span>Open WhatsApp Message</span>
+                </a>
+                <button
+                  type="button"
+                  (click)="resetForm()"
+                  class="px-5 py-3 text-xs font-semibold uppercase tracking-wider border border-[#0F2420]/20 text-[#0F2420] hover:border-[#BA9449] transition-colors cursor-pointer"
+                >
+                  New Enquiry
+                </button>
+              </div>
             </div>
           } @else {
-            <form [formGroup]="contactForm" (ngSubmit)="submit()" class="mt-6 space-y-4">
+            <form [formGroup]="contactForm" class="mt-6 space-y-4">
               <div>
                 <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-[#0F2420]/70 mb-1.5">
                   Full Name *
@@ -178,30 +223,21 @@ import {StoreService} from '../../services/store';
               </div>
 
               @if (errorMsg()) {
-                <p class="text-xs text-[#135347]">{{ errorMsg() }}</p>
+                <p class="text-xs font-medium text-[#135347]">{{ errorMsg() }}</p>
               }
 
-              <button
-                type="submit"
-                [disabled]="submitting()"
-                class="w-full py-3.5 text-xs font-semibold uppercase tracking-wider bg-[#0F2420] text-white hover:bg-[#135347] disabled:opacity-50 transition-colors cursor-pointer"
+              <a
+                [href]="enquiryWhatsappHref()"
+                target="_blank"
+                rel="noopener noreferrer"
+                (click)="submitViaWhatsapp($event)"
+                class="w-full inline-flex items-center justify-center gap-2 py-3.5 text-xs font-semibold uppercase tracking-wider bg-[#135347] text-white hover:bg-[#0C3A31] transition-colors gold-shimmer-btn cursor-pointer"
               >
-                {{ submitting() ? 'Submitting...' : 'Submit Enquiry' }}
-              </button>
+                <mat-icon class="!text-[18px]">chat</mat-icon>
+                <span>Submit Enquiry on WhatsApp</span>
+              </a>
             </form>
           }
-
-          <div class="mt-6 pt-6 border-t border-[#0F2420]/10">
-            <a
-              [href]="whatsappHref()"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full inline-flex items-center justify-center gap-2 py-3.5 text-xs font-semibold uppercase tracking-wider bg-[#135347] text-white hover:bg-[#0C3A31] transition-colors gold-shimmer-btn"
-            >
-              <mat-icon class="!text-[18px]">chat</mat-icon>
-              <span>Chat Instantly on WhatsApp</span>
-            </a>
-          </div>
         </div>
       </div>
     </section>
@@ -212,9 +248,9 @@ export class ContactPage implements OnInit {
   private readonly seo = inject(SeoService);
   private readonly fb = inject(FormBuilder);
 
-  readonly submitting = signal(false);
   readonly submitted = signal(false);
   readonly errorMsg = signal('');
+  readonly lastSubmittedUrl = signal('');
 
   readonly contactForm = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(2)]],
@@ -223,40 +259,61 @@ export class ContactPage implements OnInit {
     message: ['', [Validators.required, Validators.minLength(4)]],
   });
 
+  private readonly formValues = toSignal(this.contactForm.valueChanges, {
+    initialValue: this.contactForm.getRawValue(),
+  });
+
   readonly whatsappHref = computed(() => this.store.buildWhatsAppUrl());
-  readonly directionsUrl = computed(() => {
-    const info = this.store.storeInfo();
-    return `https://www.google.com/maps/dir/?api=1&destination=${info.mapLat},${info.mapLng}`;
+
+  readonly enquiryWhatsappHref = computed(() => {
+    const val = this.formValues();
+    const lines = [
+      'Namaste Uttambhagya Jewellers,',
+      'I would like to submit an enquiry:',
+      val.name ? `Name: ${val.name.trim()}` : '',
+      val.phone ? `Phone: ${val.phone.trim()}` : '',
+      val.email?.trim() ? `Email: ${val.email.trim()}` : '',
+      val.message ? `Message: ${val.message.trim()}` : '',
+    ].filter(Boolean);
+    return this.store.buildWhatsAppUrl(lines.join('\n'));
   });
 
   ngOnInit(): void {
     this.seo.updatePageMeta(
-      'Contact & Showroom Location',
-      'Visit Uttambhagya Jewellers at Bazar Peth, Chawdi Chowk, Manchar, Pune. Call +91 9762971896 or +91 8329328051.',
+      'Contact & WhatsApp Enquiry',
+      'Contact Uttambhagya Jewellers at Bazar Peth, Chawdi Chowk, Manchar, Pune. Submit your enquiry directly on WhatsApp.',
     );
   }
 
-  async submit(): Promise<void> {
+  submitViaWhatsapp(event: MouseEvent): void {
     if (this.contactForm.invalid) {
-      this.errorMsg.set('Please complete your name, phone number, and enquiry message.');
+      event.preventDefault();
+      this.contactForm.markAllAsTouched();
+      this.errorMsg.set('Please enter your name, phone number, and enquiry message before sending on WhatsApp.');
       return;
     }
-    this.submitting.set(true);
+
     this.errorMsg.set('');
-    try {
-      const val = this.contactForm.getRawValue();
-      await this.store.submitEnquiry({
+    const val = this.contactForm.getRawValue();
+    this.lastSubmittedUrl.set(this.enquiryWhatsappHref());
+    this.submitted.set(true);
+
+    // Record enquiry on backend in the background without blocking WhatsApp navigation
+    void this.store
+      .submitEnquiry({
         name: val.name,
         phone: val.phone,
         email: val.email || undefined,
         message: val.message,
+      })
+      .catch(() => {
+        // WhatsApp navigation remains the primary submission channel
       });
-      this.submitted.set(true);
-      this.contactForm.reset();
-    } catch {
-      this.errorMsg.set('Could not send your enquiry right now. Please try WhatsApp.');
-    } finally {
-      this.submitting.set(false);
-    }
+  }
+
+  resetForm(): void {
+    this.contactForm.reset();
+    this.submitted.set(false);
+    this.errorMsg.set('');
   }
 }
