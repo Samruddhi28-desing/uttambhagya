@@ -121,12 +121,6 @@ import {StoreService} from '../../services/store';
               Inside & Outside Our Manchar Showroom
             </h2>
           </div>
-          <a
-            routerLink="/admin"
-            class="text-xs font-medium text-[#135347] hover:underline whitespace-nowrap"
-          >
-            Edit About Sections in Admin →
-          </a>
         </div>
 
         <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">

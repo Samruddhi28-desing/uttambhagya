@@ -71,13 +71,6 @@ import {BrandLotus} from '../brand-lotus/brand-lotus';
           >
             Contact
           </a>
-          <a
-            routerLink="/admin"
-            routerLinkActive="text-[#135347] nav-active"
-            class="nav-silk-link py-1 hover:text-[#135347] transition-colors whitespace-nowrap shrink-0"
-          >
-            Admin
-          </a>
         </nav>
 
         <!-- Zone 3: Search trigger + Primary CTA + Mobile Menu -->
@@ -170,14 +163,6 @@ import {BrandLotus} from '../brand-lotus/brand-lotus';
           >
             <span>Contact & Location</span>
             <mat-icon class="!text-[18px] text-[#BA9449]">chevron_right</mat-icon>
-          </a>
-          <a
-            routerLink="/admin"
-            (click)="mobileMenuOpen.set(false)"
-            class="flex items-center justify-between py-3 px-2 text-sm font-medium text-[#135347]"
-          >
-            <span>Owner Admin Portal</span>
-            <mat-icon class="!text-[18px] text-[#135347]">admin_panel_settings</mat-icon>
           </a>
           <div class="pt-3">
             <a

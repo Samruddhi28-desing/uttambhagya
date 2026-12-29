@@ -215,10 +215,10 @@ import {StoreService} from '../../services/store';
               New designs are being curated in our Manchar showroom.
             </p>
             <a
-              routerLink="/admin"
+              routerLink="/contact"
               class="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#135347] hover:underline"
             >
-              <span>Upload Jewellery Photos in Admin</span>
+              <span>Contact Our Showroom</span>
               <mat-icon class="!text-[16px]">arrow_forward</mat-icon>
             </a>
           </div>

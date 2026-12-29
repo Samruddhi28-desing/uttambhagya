@@ -30,10 +30,6 @@ export const routes: Routes = [
       import('./pages/contact/contact').then((m) => m.ContactPage),
   },
   {
-    path: 'admin',
-    loadComponent: () => import('./pages/admin/admin').then((m) => m.AdminPage),
-  },
-  {
     path: '**',
     redirectTo: '',
   },

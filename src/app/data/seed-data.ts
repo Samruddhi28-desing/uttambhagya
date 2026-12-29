@@ -889,7 +889,7 @@ export const DEFAULT_STORE_INFO: StoreInfo = {
   email: 'contact@uttambhagyajewellers.example',
   instagramHandle: '@uttambhagya_jewellers',
   instagramUrl: 'https://www.instagram.com/',
-  businessHours: 'Tuesday – Sunday: 10:00 AM – 8:30 PM (Editable in Admin)',
+  businessHours: 'Tuesday – Sunday: 10:00 AM – 8:30 PM',
   mapLat: 19.0044,
   mapLng: 73.9437,
   storefrontImage: '/assets/aistudio/WhatsApp_Image_2026-12-11_at_3.51.57_PM__1__c0a754f5.jpeg',
@@ -897,9 +897,9 @@ export const DEFAULT_STORE_INFO: StoreInfo = {
   flyerImage: '/assets/aistudio/WhatsApp_Image_2026-12-11_at_9.49.00_PM_374832a6.jpeg',
   about: {
     shopHistory:
-      'Rooted in the trusted lineage of Andusheth\'s family jewellery house (आंदुशेठची नवी पेढी), Uttambhagya Jewellers — M/s. Dineshkumar Uttamchand Samdadiya — serves families across Manchar, Ambegaon, and Pune district from our showroom at Bazar Peth, Chawdi Chowk. (Editable in Admin Dashboard)',
+      'Rooted in the trusted lineage of Andusheth\'s family jewellery house (आंदुशेठची नवी पेढी), Uttambhagya Jewellers — M/s. Dineshkumar Uttamchand Samdadiya — serves families across Manchar, Ambegaon, and Pune district from our showroom at Bazar Peth, Chawdi Chowk.',
     founderIntro:
-      'Led by M/s. Dineshkumar Uttamchand Samdadiya, our showroom is built on personal accountability, honest guidance, and warm hospitality for every family that steps through our doors. (Editable in Admin Dashboard)',
+      'Led by M/s. Dineshkumar Uttamchand Samdadiya, our showroom is built on personal accountability, honest guidance, and warm hospitality for every family that steps through our doors.',
     brandPhilosophy:
       'Every Occasion Deserves a Touch of Gold. We believe buying jewellery is a deeply personal milestone—guided by clear purity standards, 916 BIS hallmarking, and fair, zero-deduction exchange practices.',
     craftsmanship:

@@ -166,13 +166,6 @@ import {StoreService} from '../../services/store';
               <mat-icon class="!text-[16px]">chat</mat-icon>
               <span>Request Designs on WhatsApp</span>
             </a>
-            <a
-              routerLink="/admin"
-              class="inline-flex items-center gap-2 px-6 py-3 text-xs font-medium border border-[#0F2420]/20 text-[#0F2420] hover:border-[#BA9449] transition-colors"
-            >
-              <mat-icon class="!text-[16px]">add_a_photo</mat-icon>
-              <span>Owner: Upload Photos</span>
-            </a>
           </div>
         </div>
       }

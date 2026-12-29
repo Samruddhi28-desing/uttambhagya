@@ -114,11 +114,6 @@ import {BrandLotus} from '../brand-lotus/brand-lotus';
                   Directions & Enquiry Form
                 </a>
               </li>
-              <li>
-                <a routerLink="/admin" class="text-[#BA9449] hover:underline">
-                  Owner Admin Dashboard
-                </a>
-              </li>
             </ul>
           </div>
         </div>
