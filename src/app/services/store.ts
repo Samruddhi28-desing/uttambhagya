@@ -5,6 +5,7 @@ import {INITIAL_STORE_STATE} from '../data/seed-data';
 import {
   CustomerTestimonial,
   GalleryItem,
+  GoogleReviewsResponse,
   HomepageBanner,
   JewelleryCategory,
   JewelleryProduct,
@@ -111,5 +112,9 @@ export class StoreService {
     return firstValueFrom(
       this.http.post<{success: boolean; enquiryId: string}>('/api/enquiries', payload),
     );
+  }
+
+  async fetchGoogleReviews(): Promise<GoogleReviewsResponse> {
+    return firstValueFrom(this.http.get<GoogleReviewsResponse>('/api/google-reviews'));
   }
 }

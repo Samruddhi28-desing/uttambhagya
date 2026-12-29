@@ -77,6 +77,7 @@ export interface StoreInfo {
   businessHours: string;
   mapLat: number;
   mapLng: number;
+  mapUrl?: string;
   storefrontImage: string;
   bannerImage: string;
   flyerImage: string;
@@ -102,4 +103,27 @@ export interface PublicStoreState {
   gallery: GalleryItem[];
   testimonials: CustomerTestimonial[];
   storeInfo: StoreInfo;
+}
+
+export interface GoogleReview {
+  authorName: string;
+  authorUri?: string;
+  authorPhotoUri?: string;
+  rating: number;
+  text: string;
+  relativePublishTimeDescription?: string;
+  googleMapsUri?: string;
+  flagContentUri?: string;
+}
+
+export interface GoogleReviewsResponse {
+  available: boolean;
+  reason?: 'no_key' | 'demo_key_restricted' | 'quota' | 'permission' | 'error' | 'not_found' | 'no_reviews';
+  placeName?: string;
+  rating?: number;
+  userRatingCount?: number;
+  googleMapsUri: string;
+  reviewsUri?: string;
+  writeAReviewUri?: string;
+  reviews: GoogleReview[];
 }

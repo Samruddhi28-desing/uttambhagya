@@ -111,6 +111,7 @@ import {StoreService} from '../../services/store';
               [lng]="store.storeInfo().mapLng"
               [label]="store.storeInfo().brandName"
               [address]="store.storeInfo().addressLine1 + ', ' + store.storeInfo().addressLine2"
+              [mapUrl]="store.storeInfo().mapUrl || 'https://share.google/JYOWfkQmNNIbPhpCI'"
             />
           </div>
         </div>
@@ -152,7 +153,10 @@ export class LocationPage implements OnInit {
 
   readonly directionsUrl = computed(() => {
     const info = this.store.storeInfo();
-    return `https://www.google.com/maps/dir/?api=1&destination=${info.mapLat},${info.mapLng}`;
+    return (
+      info.mapUrl ||
+      `https://www.google.com/maps/dir/?api=1&destination=${info.mapLat},${info.mapLng}`
+    );
   });
 
   ngOnInit(): void {

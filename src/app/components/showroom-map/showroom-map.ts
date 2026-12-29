@@ -17,7 +17,7 @@ import {MapsLoaderService} from '../../services/maps-loader';
   imports: [GoogleMap, MapAdvancedMarker, MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="relative w-full h-[380px] md:h-[440px] bg-[#E6ECE8] border border-[#0F2420]/12 overflow-hidden">
+    <div class="relative w-full h-[380px] md:h-[440px] lg:h-full lg:min-h-[460px] bg-[#E6ECE8] border border-[#0F2420]/12 overflow-hidden">
       @if (mapsLoader.ready() && !mapsLoader.error()) {
         <google-map
           width="100%"
@@ -31,6 +31,15 @@ import {MapsLoaderService} from '../../services/maps-loader';
             [title]="label()"
           />
         </google-map>
+        <a
+          [href]="directionsUrl()"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="absolute bottom-4 left-4 z-10 inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm border border-[#0F2420]/15 px-3.5 py-2 text-xs font-semibold text-[#0F2420] shadow-sm hover:border-[#BA9449] hover:text-[#135347] transition-colors"
+        >
+          <mat-icon class="!text-[16px] !w-[16px] !h-[16px] text-[#135347]">open_in_new</mat-icon>
+          <span>Open Exact Pin on Google Maps</span>
+        </a>
       } @else {
         <div class="flex h-full w-full flex-col items-center justify-center p-8 text-center">
           <div class="w-12 h-12 rounded-full bg-[#135347]/10 flex items-center justify-center text-[#135347]">
@@ -64,6 +73,7 @@ export class ShowroomMap implements OnInit {
   readonly lng = input<number>(73.9437);
   readonly label = input<string>('Uttambhagya Jewellers, Manchar');
   readonly address = input<string>('Bazar Peth, Chawdi Chowk, Manchar, Tal. Ambegaon, Dist. Pune');
+  readonly mapUrl = input<string>('https://share.google/JYOWfkQmNNIbPhpCI');
 
   readonly center = computed<google.maps.LatLngLiteral>(() => ({
     lat: this.lat(),
@@ -79,12 +89,15 @@ export class ShowroomMap implements OnInit {
     internalUsageAttributionIds: ['gmp_mcp_codeassist_v1_aistudio'],
   }));
 
-  readonly directionsUrl = computed(
-    () =>
-      `https://www.google.com/maps/dir/?api=1&destination=${this.lat()},${this.lng()}&query=${encodeURIComponent(
-        `${this.label()}, ${this.address()}`,
-      )}`,
-  );
+  readonly directionsUrl = computed(() => {
+    const customUrl = this.mapUrl().trim();
+    if (customUrl) {
+      return customUrl;
+    }
+    return `https://www.google.com/maps/dir/?api=1&destination=${this.lat()},${this.lng()}&query=${encodeURIComponent(
+      `${this.label()}, ${this.address()}`,
+    )}`;
+  });
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {

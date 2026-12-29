@@ -892,6 +892,7 @@ export const DEFAULT_STORE_INFO: StoreInfo = {
   businessHours: 'Tuesday – Sunday: 10:00 AM – 8:30 PM',
   mapLat: 19.0044,
   mapLng: 73.9437,
+  mapUrl: 'https://share.google/JYOWfkQmNNIbPhpCI',
   storefrontImage: '/assets/aistudio/WhatsApp_Image_2026-12-11_at_3.51.57_PM__1__c0a754f5.jpeg',
   bannerImage: '/assets/aistudio/WhatsApp_Image_2026-12-11_at_3.51.57_PM_388f9551.jpeg',
   flyerImage: '/assets/aistudio/WhatsApp_Image_2026-12-11_at_9.49.00_PM_374832a6.jpeg',

@@ -9,7 +9,12 @@ import {randomBytes} from 'node:crypto';
 import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {INITIAL_STORE_STATE} from './app/data/seed-data';
-import {CustomerEnquiry, PublicStoreState} from './app/models/store.models';
+import {
+  CustomerEnquiry,
+  GoogleReview,
+  GoogleReviewsResponse,
+  PublicStoreState,
+} from './app/models/store.models';
 
 interface PersistedDatabase extends PublicStoreState {
   enquiries: CustomerEnquiry[];
@@ -82,6 +87,152 @@ function cleanString(value: unknown, maxLen: number): string {
   return value.trim().slice(0, maxLen);
 }
 
+// Cache Google Places API (New) reviews in memory (6h success, 30m failure latch)
+let cachedReviews: {data: GoogleReviewsResponse; expiresAt: number} | null = null;
+const REVIEWS_SUCCESS_TTL_MS = 1000 * 60 * 60 * 6;
+const REVIEWS_FAILURE_TTL_MS = 1000 * 60 * 30;
+
+interface PlacesReviewPayload {
+  rating?: number;
+  relativePublishTimeDescription?: string;
+  text?: {text?: string};
+  originalText?: {text?: string};
+  googleMapsUri?: string;
+  flagContentUri?: string;
+  authorAttribution?: {
+    displayName?: string;
+    uri?: string;
+    photoUri?: string;
+  };
+}
+
+interface PlacesPlacePayload {
+  displayName?: {text?: string};
+  rating?: number;
+  userRatingCount?: number;
+  googleMapsUri?: string;
+  googleMapsLinks?: {
+    reviewsUri?: string;
+    writeAReviewUri?: string;
+  };
+  reviews?: PlacesReviewPayload[];
+}
+
+interface PlacesSearchPayload {
+  places?: PlacesPlacePayload[];
+  error?: {
+    code?: number;
+    status?: string;
+    message?: string;
+  };
+}
+
+async function fetchLiveGoogleReviews(defaultMapUrl: string): Promise<GoogleReviewsResponse> {
+  const now = Date.now();
+  if (cachedReviews && cachedReviews.expiresAt > now) {
+    return cachedReviews.data;
+  }
+
+  const apiKey = (process.env['VITE_GOOGLE_MAPS_API_KEY'] || '').trim();
+  if (!apiKey) {
+    return {
+      available: false,
+      reason: 'no_key',
+      googleMapsUri: defaultMapUrl,
+      reviews: [],
+    };
+  }
+
+  try {
+    const response = await fetch('https://places.googleapis.com/v1/places:searchText', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Goog-Api-Key': apiKey,
+        'X-Goog-FieldMask':
+          'places.displayName,places.rating,places.userRatingCount,places.googleMapsUri,places.googleMapsLinks.reviewsUri,places.googleMapsLinks.writeAReviewUri,places.reviews',
+      },
+      body: JSON.stringify({
+        textQuery: 'Uttambhagya Jewellers Bazar Peth Chawdi Chowk Manchar Pune Maharashtra',
+        maxResultCount: 1,
+      }),
+    });
+
+    if (!response.ok) {
+      let reason: GoogleReviewsResponse['reason'] = 'error';
+      if (response.status === 429) {
+        reason = 'quota';
+      } else if (response.status === 403) {
+        reason = 'permission';
+      } else if (response.status === 400) {
+        reason = 'demo_key_restricted';
+      }
+      const fallback: GoogleReviewsResponse = {
+        available: false,
+        reason,
+        googleMapsUri: defaultMapUrl,
+        reviews: [],
+      };
+      cachedReviews = {data: fallback, expiresAt: now + REVIEWS_FAILURE_TTL_MS};
+      return fallback;
+    }
+
+    const payload = (await response.json()) as PlacesSearchPayload;
+    const place = payload.places?.[0];
+    if (!place) {
+      const notFound: GoogleReviewsResponse = {
+        available: false,
+        reason: 'not_found',
+        googleMapsUri: defaultMapUrl,
+        reviews: [],
+      };
+      cachedReviews = {data: notFound, expiresAt: now + REVIEWS_FAILURE_TTL_MS};
+      return notFound;
+    }
+
+    const mappedReviews: GoogleReview[] = (place.reviews || [])
+      .map((r) => ({
+        authorName: r.authorAttribution?.displayName?.trim() || 'Google User',
+        authorUri: r.authorAttribution?.uri,
+        authorPhotoUri: r.authorAttribution?.photoUri,
+        rating: typeof r.rating === 'number' ? r.rating : 0,
+        text: (r.text?.text || r.originalText?.text || '').trim(),
+        relativePublishTimeDescription: r.relativePublishTimeDescription,
+        googleMapsUri: r.googleMapsUri || place.googleMapsLinks?.reviewsUri || place.googleMapsUri || defaultMapUrl,
+        flagContentUri: r.flagContentUri,
+      }))
+      .filter((r) => r.text.length > 0 || r.rating > 0);
+
+    const result: GoogleReviewsResponse = {
+      available: mappedReviews.length > 0,
+      reason: mappedReviews.length > 0 ? undefined : 'no_reviews',
+      placeName: place.displayName?.text,
+      rating: typeof place.rating === 'number' ? place.rating : undefined,
+      userRatingCount:
+        typeof place.userRatingCount === 'number' ? place.userRatingCount : undefined,
+      googleMapsUri: place.googleMapsUri || defaultMapUrl,
+      reviewsUri: place.googleMapsLinks?.reviewsUri || place.googleMapsUri || defaultMapUrl,
+      writeAReviewUri: place.googleMapsLinks?.writeAReviewUri || place.googleMapsUri || defaultMapUrl,
+      reviews: mappedReviews,
+    };
+
+    cachedReviews = {
+      data: result,
+      expiresAt: now + (result.available ? REVIEWS_SUCCESS_TTL_MS : REVIEWS_FAILURE_TTL_MS),
+    };
+    return result;
+  } catch {
+    const errRes: GoogleReviewsResponse = {
+      available: false,
+      reason: 'error',
+      googleMapsUri: defaultMapUrl,
+      reviews: [],
+    };
+    cachedReviews = {data: errRes, expiresAt: now + REVIEWS_FAILURE_TTL_MS};
+    return errRes;
+  }
+}
+
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
@@ -91,6 +242,13 @@ app.get('/api/config/public', (_req, res) => {
   res.json({
     googleMapsApiKey: process.env['VITE_GOOGLE_MAPS_API_KEY'] || '',
   });
+});
+
+app.get('/api/google-reviews', async (_req, res) => {
+  const db = loadDatabase();
+  const defaultMapUrl = db.storeInfo.mapUrl || 'https://share.google/JYOWfkQmNNIbPhpCI';
+  const data = await fetchLiveGoogleReviews(defaultMapUrl);
+  res.json(data);
 });
 
 app.get('/api/store', (_req, res) => {
