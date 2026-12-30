@@ -11,7 +11,7 @@ import {
 import {MatIconModule} from '@angular/material/icon';
 import {RouterLink} from '@angular/router';
 import {ScrollReveal} from '../../directives/scroll-reveal';
-import {GoogleReviewsResponse} from '../../models/store.models';
+import {GoogleReview, GoogleReviewsResponse} from '../../models/store.models';
 import {SeoService} from '../../services/seo';
 import {StoreService} from '../../services/store';
 
@@ -113,11 +113,12 @@ import {StoreService} from '../../services/store';
                   <!-- Required Author Attribution -->
                   <div class="flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
-                      @if (review.authorPhotoUri) {
+                      @if (review.authorPhotoUri && !failedAvatars()[reviewKey(review)]) {
                         <img
                           [src]="review.authorPhotoUri"
                           [alt]="review.authorName"
                           referrerpolicy="no-referrer"
+                          (error)="markAvatarFailed(reviewKey(review))"
                           class="h-10 w-10 rounded-full object-cover border border-[#0F2420]/10 shrink-0"
                         />
                       } @else {
@@ -225,6 +226,14 @@ import {StoreService} from '../../services/store';
                 <mat-icon class="!text-[16px]">rate_review</mat-icon>
                 <span>Leave a Google Review</span>
               </a>
+              <button
+                type="button"
+                (click)="retryLoad()"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3 text-xs font-semibold uppercase tracking-wider border border-[#0F2420]/20 text-[#0F2420] hover:border-[#BA9449] transition-colors whitespace-nowrap cursor-pointer"
+              >
+                <mat-icon class="!text-[16px]">refresh</mat-icon>
+                <span>Retry Loading Reviews</span>
+              </button>
             </div>
           </div>
         }
@@ -269,8 +278,9 @@ export class TestimonialsPage implements OnInit {
   private readonly platformId = inject(PLATFORM_ID);
 
   readonly stars = [1, 2, 3, 4, 5];
-  readonly loading = signal<boolean>(true);
-  readonly googleData = signal<GoogleReviewsResponse | null>(null);
+  readonly googleData = signal<GoogleReviewsResponse | null>(this.store.googleReviewsState());
+  readonly loading = signal<boolean>(!this.store.googleReviewsState());
+  readonly failedAvatars = signal<Record<string, boolean>>({});
 
   readonly googleReviews = computed(() => this.googleData()?.reviews || []);
   readonly googleReviewsUrl = computed(
@@ -294,15 +304,34 @@ export class TestimonialsPage implements OnInit {
       'Google Maps Reviews',
       'Read Google Maps reviews for Uttambhagya Jewellers in Manchar, Pune.',
     );
-    if (isPlatformBrowser(this.platformId)) {
-      void this.loadReviews();
+    const existing = this.store.googleReviewsState();
+    if (existing) {
+      this.googleData.set(existing);
+      this.loading.set(false);
+    }
+    if (isPlatformBrowser(this.platformId) && (!existing || !existing.available)) {
+      void this.loadReviews(false);
     }
   }
 
-  private async loadReviews(): Promise<void> {
-    this.loading.set(true);
+  reviewKey(review: GoogleReview): string {
+    return `${review.authorName}-${review.relativePublishTimeDescription || ''}`;
+  }
+
+  markAvatarFailed(key: string): void {
+    this.failedAvatars.update((prev) => ({...prev, [key]: true}));
+  }
+
+  retryLoad(): void {
+    void this.loadReviews(true);
+  }
+
+  private async loadReviews(forceRefresh: boolean): Promise<void> {
+    if (!this.googleData()?.available) {
+      this.loading.set(true);
+    }
     try {
-      const data = await this.store.fetchGoogleReviews();
+      const data = await this.store.fetchGoogleReviews(forceRefresh);
       this.googleData.set(data);
     } catch {
       this.googleData.set({

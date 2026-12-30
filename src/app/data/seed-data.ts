@@ -844,35 +844,7 @@ export const DEFAULT_GALLERY: GalleryItem[] = [
   },
 ];
 
-export const DEFAULT_TESTIMONIALS: CustomerTestimonial[] = [
-  {
-    id: 'test-1',
-    customerName: 'Kulkarni Family',
-    location: 'Manchar, Ambegaon',
-    occasion: 'Bridal Trousseau',
-    quote:
-      'Transparent billing, 916 hallmark assurance, and patient guidance while choosing wedding ornaments. Every visit feels warm and trustworthy.',
-    createdAt: '2026-12-11T10:00:00.000Z',
-  },
-  {
-    id: 'test-2',
-    customerName: 'Deshmukh Family',
-    location: 'Narayangaon, Pune',
-    occasion: 'Suvarna Vruddhi Plan',
-    quote:
-      'The Suvarna Vruddhi monthly savings plan made it effortless to plan our festive gold purchase, and their exchange policy has zero hidden deductions.',
-    createdAt: '2026-12-11T10:05:00.000Z',
-  },
-  {
-    id: 'test-3',
-    customerName: 'Patil Family',
-    location: 'Manchar, Pune',
-    occasion: 'Engagement & Gifts',
-    quote:
-      'Thoughtful collection of both traditional temple styles and sleek modern rings right here in Bazar Peth, Chawdi Chowk.',
-    createdAt: '2026-12-11T10:10:00.000Z',
-  },
-];
+export const DEFAULT_TESTIMONIALS: CustomerTestimonial[] = [];
 
 export const DEFAULT_STORE_INFO: StoreInfo = {
   brandName: 'Uttambhagya Jewellers',

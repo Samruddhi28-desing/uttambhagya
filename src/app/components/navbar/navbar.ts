@@ -95,6 +95,23 @@ interface NavLinkItem {
         </div>
       </div>
 
+      <!-- Compact Single-Row Nav Strip for Narrow / Split-Pane Viewports -->
+      <nav
+        class="md:hidden border-t border-[#0F2420]/10 bg-[#F4F6F3] px-3 sm:px-5 h-10 flex items-center gap-4 overflow-x-auto no-scrollbar text-[12px] font-medium tracking-wide text-[#0F2420]/80"
+        aria-label="Header page links"
+      >
+        @for (item of navLinks; track item.route) {
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="text-[#135347] nav-active font-semibold"
+            [routerLinkActiveOptions]="{exact: item.exact === true}"
+            class="nav-silk-link py-1 hover:text-[#135347] transition-colors whitespace-nowrap shrink-0"
+          >
+            {{ item.label }}
+          </a>
+        }
+      </nav>
+
       <!-- Expandable Search Bar -->
       @if (searchOpen()) {
         <div class="animate-reveal border-t border-[#0F2420]/10 bg-white px-4 sm:px-6 lg:px-8 py-4">

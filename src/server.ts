@@ -115,6 +115,10 @@ interface PlacesPlacePayload {
     reviewsUri?: string;
     writeAReviewUri?: string;
   };
+  location?: {
+    latitude?: number;
+    longitude?: number;
+  };
   reviews?: PlacesReviewPayload[];
 }
 
@@ -150,7 +154,7 @@ async function fetchLiveGoogleReviews(defaultMapUrl: string): Promise<GoogleRevi
         'Content-Type': 'application/json',
         'X-Goog-Api-Key': apiKey,
         'X-Goog-FieldMask':
-          'places.displayName,places.rating,places.userRatingCount,places.googleMapsUri,places.googleMapsLinks.reviewsUri,places.googleMapsLinks.writeAReviewUri,places.reviews',
+          'places.displayName,places.rating,places.userRatingCount,places.googleMapsUri,places.googleMapsLinks.reviewsUri,places.googleMapsLinks.writeAReviewUri,places.location,places.reviews',
       },
       body: JSON.stringify({
         textQuery: 'Uttambhagya Jewellers Bazar Peth Chawdi Chowk Manchar Pune Maharashtra',
@@ -203,6 +207,14 @@ async function fetchLiveGoogleReviews(defaultMapUrl: string): Promise<GoogleRevi
       }))
       .filter((r) => r.text.length > 0 || r.rating > 0);
 
+    const lat = place.location?.latitude;
+    const lng = place.location?.longitude;
+    const hasCoords =
+      typeof lat === 'number' &&
+      Number.isFinite(lat) &&
+      typeof lng === 'number' &&
+      Number.isFinite(lng);
+
     const result: GoogleReviewsResponse = {
       available: mappedReviews.length > 0,
       reason: mappedReviews.length > 0 ? undefined : 'no_reviews',
@@ -213,6 +225,7 @@ async function fetchLiveGoogleReviews(defaultMapUrl: string): Promise<GoogleRevi
       googleMapsUri: place.googleMapsUri || defaultMapUrl,
       reviewsUri: place.googleMapsLinks?.reviewsUri || place.googleMapsUri || defaultMapUrl,
       writeAReviewUri: place.googleMapsLinks?.writeAReviewUri || place.googleMapsUri || defaultMapUrl,
+      location: hasCoords ? {latitude: lat, longitude: lng} : undefined,
       reviews: mappedReviews,
     };
 
@@ -312,13 +325,25 @@ app.use(
 /**
  * Handle all other requests by rendering the Angular application.
  */
-app.use((req, res, next) => {
-  angularApp
-    .handle(req)
-    .then((response) =>
-      response ? writeResponseToNodeResponse(response, res) : next(),
-    )
-    .catch(next);
+app.use(async (req, res, next) => {
+  try {
+    let requestContext: Record<string, unknown> | undefined;
+    const path = (req.path || '').toLowerCase();
+    if (path.startsWith('/testimonials') || path.startsWith('/location')) {
+      const db = loadDatabase();
+      const defaultMapUrl = db.storeInfo.mapUrl || 'https://share.google/JYOWfkQmNNIbPhpCI';
+      const googleReviews = await fetchLiveGoogleReviews(defaultMapUrl);
+      requestContext = {googleReviews};
+    }
+    const response = await angularApp.handle(req, requestContext);
+    if (response) {
+      await writeResponseToNodeResponse(response, res);
+      return;
+    }
+    next();
+  } catch (err) {
+    next(err);
+  }
 });
 
 if (isMainModule(import.meta.url) || process.env['pm_id']) {

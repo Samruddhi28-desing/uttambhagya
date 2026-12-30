@@ -125,5 +125,9 @@ export interface GoogleReviewsResponse {
   googleMapsUri: string;
   reviewsUri?: string;
   writeAReviewUri?: string;
+  location?: {
+    latitude: number;
+    longitude: number;
+  };
   reviews: GoogleReview[];
 }

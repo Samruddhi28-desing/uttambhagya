@@ -1,4 +1,5 @@
-import {ChangeDetectionStrategy, Component, computed, inject, OnInit} from '@angular/core';
+import {isPlatformBrowser} from '@angular/common';
+import {ChangeDetectionStrategy, Component, computed, inject, OnInit, PLATFORM_ID} from '@angular/core';
 import {MatIconModule} from '@angular/material/icon';
 import {RouterLink} from '@angular/router';
 import {ShowroomMap} from '../../components/showroom-map/showroom-map';
@@ -144,6 +145,7 @@ import {StoreService} from '../../services/store';
 export class LocationPage implements OnInit {
   readonly store = inject(StoreService);
   private readonly seo = inject(SeoService);
+  private readonly platformId = inject(PLATFORM_ID);
 
   readonly whatsappHref = computed(() =>
     this.store.buildWhatsAppUrl(
@@ -164,5 +166,8 @@ export class LocationPage implements OnInit {
       'Showroom Location & Map',
       'Locate Uttambhagya Jewellers at Bazar Peth, Chawdi Chowk, Manchar, Pune with interactive Google Maps and directions.',
     );
+    if (isPlatformBrowser(this.platformId) && !this.store.googleReviewsState()?.location) {
+      void this.store.fetchGoogleReviews().catch(() => undefined);
+    }
   }
 }
