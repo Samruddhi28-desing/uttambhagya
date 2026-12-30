@@ -72,16 +72,16 @@ import {StoreService} from '../../services/store';
             </h2>
           </div>
 
-          @if (googleData()?.rating !== undefined) {
+          @if (ratingValue() !== null) {
             <div class="inline-flex items-center gap-3 bg-white border border-[#BA9449]/40 px-4 py-2.5 self-start">
               <div class="flex items-center gap-1 text-[#BA9449]">
                 <mat-icon class="!text-[20px]">star</mat-icon>
                 <span class="text-lg font-semibold text-[#0F2420] tabular-nums">
-                  {{ googleData()!.rating!.toFixed(1) }}
+                  {{ ratingValue()!.toFixed(1) }}
                 </span>
               </div>
               <span class="text-xs text-[#0F2420]/65 tabular-nums">
-                ({{ googleData()!.userRatingCount || 0 }} Google reviews)
+                ({{ googleData()?.userRatingCount || 0 }} Google reviews)
               </span>
             </div>
           }
@@ -283,6 +283,10 @@ export class TestimonialsPage implements OnInit {
   readonly failedAvatars = signal<Record<string, boolean>>({});
 
   readonly googleReviews = computed(() => this.googleData()?.reviews || []);
+  readonly ratingValue = computed<number | null>(() => {
+    const rating = this.googleData()?.rating;
+    return typeof rating === 'number' && Number.isFinite(rating) ? rating : null;
+  });
   readonly googleReviewsUrl = computed(
     () =>
       this.googleData()?.reviewsUri ||

@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import {GoogleMap, MapAdvancedMarker} from '@angular/google-maps';
 import {MatIconModule} from '@angular/material/icon';
+import {DomSanitizer, SafeResourceUrl} from '@angular/platform-browser';
 import {MapsLoaderService} from '../../services/maps-loader';
 
 @Component({
@@ -23,7 +24,7 @@ import {MapsLoaderService} from '../../services/maps-loader';
           width="100%"
           height="100%"
           [center]="center()"
-          [zoom]="16"
+          [zoom]="17"
           [options]="mapOptions()"
         >
           <map-advanced-marker
@@ -31,54 +32,60 @@ import {MapsLoaderService} from '../../services/maps-loader';
             [title]="label()"
           />
         </google-map>
-        <a
-          [href]="directionsUrl()"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="absolute bottom-4 left-4 z-10 inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm border border-[#0F2420]/15 px-3.5 py-2 text-xs font-semibold text-[#0F2420] shadow-sm hover:border-[#BA9449] hover:text-[#135347] transition-colors"
-        >
-          <mat-icon class="!text-[16px] !w-[16px] !h-[16px] text-[#135347]">open_in_new</mat-icon>
-          <span>Open Exact Pin on Google Maps</span>
-        </a>
       } @else {
-        <div class="flex h-full w-full flex-col items-center justify-center p-8 text-center">
-          <div class="w-12 h-12 rounded-full bg-[#135347]/10 flex items-center justify-center text-[#135347]">
-            <mat-icon>location_on</mat-icon>
-          </div>
-          <h3 class="mt-4 font-editorial text-2xl font-semibold text-[#0F2420]">
-            {{ label() }}
-          </h3>
-          <p class="mt-2 max-w-md text-sm text-[#0F2420]/70">
-            {{ address() }}
-          </p>
-          <a
-            [href]="directionsUrl()"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold bg-[#135347] text-white hover:bg-[#0C3A31] transition-colors"
-          >
-            <mat-icon class="!text-[16px]">directions</mat-icon>
-            <span>Open in Google Maps</span>
-          </a>
-        </div>
+        <iframe
+          [src]="embedMapUrl()"
+          [title]="label() + ' location on Google Maps'"
+          class="h-full w-full border-0"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
       }
+      <a
+        [href]="directionsUrl()"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="absolute bottom-4 left-4 z-10 inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm border border-[#0F2420]/15 px-3.5 py-2 text-xs font-semibold text-[#0F2420] shadow-sm hover:border-[#BA9449] hover:text-[#135347] transition-colors"
+      >
+        <mat-icon class="!text-[16px] !w-[16px] !h-[16px] text-[#135347]">open_in_new</mat-icon>
+        <span>Open Exact Pin on Google Maps</span>
+      </a>
     </div>
   `,
 })
 export class ShowroomMap implements OnInit {
   readonly mapsLoader = inject(MapsLoaderService);
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly sanitizer = inject(DomSanitizer);
 
-  readonly lat = input<number>(19.0044);
-  readonly lng = input<number>(73.9437);
+  readonly lat = input<number>(19.005075);
+  readonly lng = input<number>(73.942454);
   readonly label = input<string>('Uttambhagya Jewellers, Manchar');
   readonly address = input<string>('Bazar Peth, Chawdi Chowk, Manchar, Tal. Ambegaon, Dist. Pune');
   readonly mapUrl = input<string>('https://share.google/JYOWfkQmNNIbPhpCI');
 
+  private readonly safeLat = computed(() => {
+    const v = this.lat();
+    return typeof v === 'number' && Number.isFinite(v) ? v : 19.005075;
+  });
+
+  private readonly safeLng = computed(() => {
+    const v = this.lng();
+    return typeof v === 'number' && Number.isFinite(v) ? v : 73.942454;
+  });
+
   readonly center = computed<google.maps.LatLngLiteral>(() => ({
-    lat: this.lat(),
-    lng: this.lng(),
+    lat: this.safeLat(),
+    lng: this.safeLng(),
   }));
+
+  readonly embedMapUrl = computed<SafeResourceUrl>(() => {
+    const lat = this.safeLat().toFixed(6);
+    const lng = this.safeLng().toFixed(6);
+    const rawUrl = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${lat},${lng}!6i17`;
+    return this.sanitizer.bypassSecurityTrustResourceUrl(rawUrl);
+  });
 
   readonly mapOptions = computed<google.maps.MapOptions>(() => ({
     mapId: 'DEMO_MAP_ID',
@@ -94,7 +101,7 @@ export class ShowroomMap implements OnInit {
     if (customUrl) {
       return customUrl;
     }
-    return `https://www.google.com/maps/dir/?api=1&destination=${this.lat()},${this.lng()}&query=${encodeURIComponent(
+    return `https://www.google.com/maps/dir/?api=1&destination=${this.safeLat()},${this.safeLng()}&query=${encodeURIComponent(
       `${this.label()}, ${this.address()}`,
     )}`;
   });
