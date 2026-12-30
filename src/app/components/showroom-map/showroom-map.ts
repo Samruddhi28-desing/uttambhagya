@@ -19,7 +19,7 @@ import {MapsLoaderService} from '../../services/maps-loader';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="relative w-full h-[380px] md:h-[440px] lg:h-full lg:min-h-[460px] bg-[#E6ECE8] border border-[#0F2420]/12 overflow-hidden">
-      @if (mapsLoader.ready() && !mapsLoader.error()) {
+      @if (mapsLoader.ready() && !mapsLoader.error() && !mapsLoader.quotaExceeded()) {
         <google-map
           width="100%"
           height="100%"
