@@ -103,7 +103,7 @@ export class GalleryPage implements OnInit {
   ngOnInit(): void {
     this.seo.updatePageMeta(
       'Showroom & Instagram Gallery',
-      'Browse real showroom and jewellery photographs from Uttambhagya Jewellers, Manchar, Pune.',
+      'Browse real showroom and jewellery photographs from Uttambhagya Jewellers LLP, Manchar, Pune.',
     );
   }
 }

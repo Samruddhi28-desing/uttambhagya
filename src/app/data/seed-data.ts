@@ -102,7 +102,7 @@ export const DEFAULT_PRODUCTS: JewelleryProduct[] = [
     categorySlug: 'necklace-sets',
     secondaryCategories: ['bridal-jewellery', 'traditional-jewellery', 'gold-jewellery'],
     description:
-      'Handcrafted traditional necklace set with delicate pearl drops, ruby-toned and white stones, an emerald-green centerpiece, and matching drop earrings from Uttambhagya Jewellers.',
+      'Handcrafted traditional necklace set with delicate pearl drops, ruby-toned and white stones, an emerald-green centerpiece, and matching drop earrings from Uttambhagya Jewellers LLP.',
     metalType: 'Gold',
     weight: '',
     purity: '',
@@ -748,7 +748,7 @@ export const DEFAULT_BANNERS: HomepageBanner[] = [
     id: 'banner-bridal-2026',
     title: 'Timeless Elegance. Forever Yours.',
     subtitle:
-      'Discover 916 BIS hallmarked gold, bridal necklace sets, antique & temple artistry, and contemporary rings at Uttambhagya Jewellers, Manchar.',
+      'Discover 916 BIS hallmarked gold, bridal necklace sets, antique & temple artistry, and contemporary rings at Uttambhagya Jewellers LLP, Manchar.',
     ctaLabel: 'Explore Collection',
     ctaLink: '/collections',
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-11_at_3.51.59_PM_a0cad076.jpeg',
@@ -761,7 +761,7 @@ export const DEFAULT_GALLERY: GalleryItem[] = [
   {
     id: 'gal-storefront',
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-11_at_3.51.57_PM__1__c0a754f5.jpeg',
-    caption: 'Uttambhagya Jewellers Showroom, Bazar Peth, Manchar',
+    caption: 'Uttambhagya Jewellers LLP Showroom, Bazar Peth, Manchar',
     tag: 'Showroom',
     createdAt: '2026-12-11T10:00:00.000Z',
   },
@@ -796,7 +796,7 @@ export const DEFAULT_GALLERY: GalleryItem[] = [
   {
     id: 'gal-banner',
     imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-11_at_3.51.57_PM_388f9551.jpeg',
-    caption: 'Uttambhagya Jewellers — Bazar Peth, Chawdi Chowk, Manchar',
+    caption: 'Uttambhagya Jewellers LLP — Bazar Peth, Manchar',
     tag: 'Identity',
     createdAt: '2026-12-11T10:25:00.000Z',
   },
@@ -847,21 +847,21 @@ export const DEFAULT_GALLERY: GalleryItem[] = [
 export const DEFAULT_TESTIMONIALS: CustomerTestimonial[] = [];
 
 export const DEFAULT_STORE_INFO: StoreInfo = {
-  brandName: 'Uttambhagya Jewellers',
+  brandName: 'Uttambhagya Jewellers LLP',
   marathiName: 'उत्तमभाग्य ज्वेलर्स',
   proprietorLine: 'M/s. Dineshkumar Uttamchand Samdadiya (आंदुशेठची नवी पेढी)',
   tagline: 'Every Occasion Deserves a Touch of Gold.',
   announcementText:
     '916 BIS Hallmarked Gold · Zero Deduction on Exchange · Suvarna Vruddhi 12+1 Monthly Gold Plan · Manchar, Pune',
-  addressLine1: 'Bazar Peth, Chawdi Chowk, Manchar',
-  addressLine2: 'Tal. Ambegaon, Dist. Pune, Maharashtra 410503',
-  marathiAddress: 'बाजारपेठ, चावडी चौक, मु. पो. मंचर, ता. आंबेगाव, जि. पुणे',
+  addressLine1: 'H. No. 331, Uttambhagya Jewellers, Bazar Peth',
+  addressLine2: 'Manchar, Ambegaon, Dist. Pune, Maharashtra 410503',
+  marathiAddress: 'घर क्र. ३३१, बाजारपेठ, मु. पो. मंचर, ता. आंबेगाव, जि. पुणे ४१०५०३',
   phones: ['9762971896', '8329328051'],
   whatsappNumber: '919762971896',
   email: 'contact@uttambhagyajewellers.example',
   instagramHandle: '@uttambhagya_jewellers',
   instagramUrl: 'https://www.instagram.com/',
-  businessHours: 'Tuesday – Sunday: 10:00 AM – 8:30 PM',
+  businessHours: 'Tuesday – Sunday: 10:00 AM – 7:00 PM',
   mapLat: 19.005075,
   mapLng: 73.942454,
   mapUrl: 'https://share.google/JYOWfkQmNNIbPhpCI',
@@ -870,7 +870,7 @@ export const DEFAULT_STORE_INFO: StoreInfo = {
   flyerImage: '/assets/aistudio/WhatsApp_Image_2026-12-11_at_9.49.00_PM_374832a6.jpeg',
   about: {
     shopHistory:
-      'Rooted in the trusted lineage of Andusheth\'s family jewellery house (आंदुशेठची नवी पेढी), Uttambhagya Jewellers — M/s. Dineshkumar Uttamchand Samdadiya — serves families across Manchar, Ambegaon, and Pune district from our showroom at Bazar Peth, Chawdi Chowk.',
+      'Rooted in the trusted lineage of Andusheth\'s family jewellery house (आंदुशेठची नवी पेढी), Uttambhagya Jewellers LLP — M/s. Dineshkumar Uttamchand Samdadiya — serves families across Manchar, Ambegaon, and Pune district from our showroom at H. No. 331, Bazar Peth, Manchar.',
     founderIntro:
       'Led by M/s. Dineshkumar Uttamchand Samdadiya, our showroom is built on personal accountability, honest guidance, and warm hospitality for every family that steps through our doors.',
     brandPhilosophy:

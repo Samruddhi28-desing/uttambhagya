@@ -23,7 +23,7 @@ import {StoreService} from '../../services/store';
           Showroom Location & Map
         </h1>
         <p class="mt-3 max-w-2xl text-sm sm:text-base text-[#F4F6F3]/75 leading-relaxed">
-          Find Uttambhagya Jewellers at Bazar Peth, Chawdi Chowk, Manchar, Tal. Ambegaon, Dist. Pune.
+          Find Uttambhagya Jewellers LLP at H. No. 331, Uttambhagya Jewellers, Bazar Peth, Manchar, Ambegaon, Dist. Pune 410503.
         </p>
       </div>
     </section>
@@ -122,20 +122,20 @@ import {StoreService} from '../../services/store';
         <div class="overflow-hidden border border-[#0F2420]/10 bg-[#0F2420] h-64 sm:h-72">
           <img
             [src]="store.storeInfo().storefrontImage"
-            alt="Uttambhagya Jewellers showroom exterior at Bazar Peth, Chawdi Chowk, Manchar"
+            alt="Uttambhagya Jewellers LLP showroom exterior at H. No. 331, Bazar Peth, Manchar"
             referrerpolicy="no-referrer"
             class="h-full w-full object-cover"
           />
         </div>
         <div class="space-y-3">
           <p class="text-xs uppercase tracking-[0.2em] text-[#135347] font-semibold">
-            Easy Landmark
+            Registered Place of Business
           </p>
           <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-[#0F2420]">
-            Bazar Peth, Chawdi Chowk
+            H. No. 331, Bazar Peth, Manchar
           </h2>
           <p class="text-sm leading-relaxed text-[#0F2420]/75">
-            Look for our storefront sign — <strong>उत्तमभाग्य ज्वेलर्स (M/s. Dineshkumar Uttamchand Samdadiya)</strong> — right at Chawdi Chowk in Bazar Peth, Manchar. Walk in anytime during business hours for bridal consultations, gold purity checks, and Suvarna Vruddhi plans.
+            Visit <strong>Uttambhagya Jewellers LLP</strong> (उत्तमभाग्य ज्वेलर्स) at H. No. 331, Uttambhagya Jewellers, Bazar Peth, Manchar, Ambegaon, Dist. Pune, Maharashtra 410503. Walk in anytime during business hours for bridal consultations, gold purity checks, and Suvarna Vruddhi plans.
           </p>
         </div>
       </div>
@@ -149,7 +149,7 @@ export class LocationPage implements OnInit {
 
   readonly whatsappHref = computed(() =>
     this.store.buildWhatsAppUrl(
-      'Namaste Uttambhagya Jewellers, please share landmark details to reach your Manchar showroom.',
+      'Namaste Uttambhagya Jewellers LLP, please share landmark details to reach your Manchar showroom.',
     ),
   );
 
@@ -164,7 +164,7 @@ export class LocationPage implements OnInit {
   ngOnInit(): void {
     this.seo.updatePageMeta(
       'Showroom Location & Map',
-      'Locate Uttambhagya Jewellers at Bazar Peth, Chawdi Chowk, Manchar, Pune with interactive Google Maps and directions.',
+      'Locate Uttambhagya Jewellers LLP at H. No. 331, Bazar Peth, Manchar, Ambegaon, Pune with interactive Google Maps and directions.',
     );
     if (isPlatformBrowser(this.platformId) && !this.store.googleReviewsState()?.location) {
       void this.store.fetchGoogleReviews().catch(() => undefined);

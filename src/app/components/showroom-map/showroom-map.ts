@@ -61,8 +61,8 @@ export class ShowroomMap implements OnInit {
 
   readonly lat = input<number>(19.005075);
   readonly lng = input<number>(73.942454);
-  readonly label = input<string>('Uttambhagya Jewellers, Manchar');
-  readonly address = input<string>('Bazar Peth, Chawdi Chowk, Manchar, Tal. Ambegaon, Dist. Pune');
+  readonly label = input<string>('Uttambhagya Jewellers LLP, Manchar');
+  readonly address = input<string>('H. No. 331, Uttambhagya Jewellers, Bazar Peth, Manchar, Ambegaon, Dist. Pune, Maharashtra 410503');
   readonly mapUrl = input<string>('https://share.google/JYOWfkQmNNIbPhpCI');
 
   private readonly safeLat = computed(() => {

@@ -182,7 +182,7 @@ export class StoreService {
     const digits = info.whatsappNumber.replace(/\D/g, '') || '919762971896';
     const text =
       customMessage ||
-      `Namaste Uttambhagya Jewellers, I would like to enquire about your jewellery collection.`;
+      `Namaste Uttambhagya Jewellers LLP, I would like to enquire about your jewellery collection.`;
     return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
   }
 

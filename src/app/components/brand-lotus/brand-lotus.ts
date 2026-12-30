@@ -11,7 +11,7 @@ import {ChangeDetectionStrategy, Component, input} from '@angular/core';
     >
       <img
         src="/assets/aistudio/image_6a6fdf1a.png"
-        alt="Uttambhagya Jewellers UBJ emblem"
+        alt="Uttambhagya Jewellers LLP UBJ emblem"
         referrerpolicy="no-referrer"
         class="w-full h-full object-cover object-[37.75%_50%] scale-[1.16] translate-y-[4%]"
       />

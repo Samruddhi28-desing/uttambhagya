@@ -20,7 +20,7 @@ import {StoreService} from '../../services/store';
           <span>Contact</span>
         </div>
         <h1 class="mt-3 font-editorial text-4xl sm:text-5xl font-semibold text-white">
-          Contact Uttambhagya Jewellers
+          Contact Uttambhagya Jewellers LLP
         </h1>
         <p class="mt-3 max-w-2xl text-sm sm:text-base text-[#F4F6F3]/75">
           Fill in your enquiry below and send it straight to our Manchar showroom team on WhatsApp for quick replies on designs, weights, gold rates, and custom orders.
@@ -84,7 +84,7 @@ import {StoreService} from '../../services/store';
                 Find Our Showroom on the Map
               </h2>
               <p class="mt-2 text-sm text-[#0F2420]/70">
-                View our exact location at Bazar Peth, Chawdi Chowk, Manchar and get turn-by-turn directions in our dedicated Location tab.
+                View our exact location at H. No. 331, Bazar Peth, Manchar and get turn-by-turn directions in our dedicated Location tab.
               </p>
             </div>
             <a
@@ -268,7 +268,7 @@ export class ContactPage implements OnInit {
   readonly enquiryWhatsappHref = computed(() => {
     const val = this.formValues();
     const lines = [
-      'Namaste Uttambhagya Jewellers,',
+      'Namaste Uttambhagya Jewellers LLP,',
       'I would like to submit an enquiry:',
       val.name ? `Name: ${val.name.trim()}` : '',
       val.phone ? `Phone: ${val.phone.trim()}` : '',
@@ -281,7 +281,7 @@ export class ContactPage implements OnInit {
   ngOnInit(): void {
     this.seo.updatePageMeta(
       'Contact & WhatsApp Enquiry',
-      'Contact Uttambhagya Jewellers at Bazar Peth, Chawdi Chowk, Manchar, Pune. Submit your enquiry directly on WhatsApp.',
+      'Contact Uttambhagya Jewellers LLP at H. No. 331, Bazar Peth, Manchar, Pune. Submit your enquiry directly on WhatsApp.',
     );
   }
 

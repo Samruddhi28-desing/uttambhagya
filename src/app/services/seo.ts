@@ -7,7 +7,7 @@ export class SeoService {
   private readonly meta = inject(Meta);
 
   updatePageMeta(pageTitle: string, description: string): void {
-    const fullTitle = `${pageTitle} | Uttambhagya Jewellers – Manchar, Pune`;
+    const fullTitle = `${pageTitle} | Uttambhagya Jewellers LLP – Manchar, Pune`;
     this.title.setTitle(fullTitle);
     this.meta.updateTag({name: 'description', content: description});
     this.meta.updateTag({property: 'og:title', content: fullTitle});

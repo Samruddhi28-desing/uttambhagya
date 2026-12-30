@@ -421,7 +421,7 @@ export class ProductDetailPage implements OnInit {
     const item = this.product();
     return this.store.buildWhatsAppUrl(
       item
-        ? `Namaste Uttambhagya Jewellers, I am interested in "${item.name}" (${this.categoryName()}). Could you share weight and current price details?`
+        ? `Namaste Uttambhagya Jewellers LLP, I am interested in "${item.name}" (${this.categoryName()}). Could you share weight and current price details?`
         : undefined,
     );
   });
@@ -430,7 +430,7 @@ export class ProductDetailPage implements OnInit {
     const item = this.product();
     const val = this.enquiryFormValues();
     const lines = [
-      'Namaste Uttambhagya Jewellers,',
+      'Namaste Uttambhagya Jewellers LLP,',
       item ? `Product Enquiry: ${item.name} (${this.categoryName()})` : 'Product Enquiry:',
       val.name ? `Name: ${val.name.trim()}` : '',
       val.phone ? `Phone: ${val.phone.trim()}` : '',
@@ -450,7 +450,7 @@ export class ProductDetailPage implements OnInit {
       if (item) {
         this.seo.updatePageMeta(
           item.name,
-          `${item.name} in ${item.metalType} at Uttambhagya Jewellers, Manchar, Pune.`,
+          `${item.name} in ${item.metalType} at Uttambhagya Jewellers LLP, Manchar, Pune.`,
         );
       }
     });

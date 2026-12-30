@@ -104,7 +104,7 @@ interface HomeSectionCard {
                   </p>
                 </div>
                 <span class="text-xs text-[#DBC187] tabular-nums shrink-0">
-                  Bazar Peth, Manchar
+                  H. No. 331, Bazar Peth, Manchar
                 </span>
               </div>
             </div>
@@ -180,7 +180,7 @@ export class HomePage implements OnInit, AfterViewInit {
   readonly activeHeroSubtitle = computed(
     () =>
       this.store.activeBanner()?.subtitle ||
-      'Discover 916 BIS hallmarked gold, bridal necklace sets, antique & temple artistry, and contemporary rings at Uttambhagya Jewellers, Manchar.',
+      'Discover 916 BIS hallmarked gold, bridal necklace sets, antique & temple artistry, and contemporary rings at Uttambhagya Jewellers LLP, Manchar.',
   );
   readonly activeHeroCta = computed(
     () => this.store.activeBanner()?.ctaLabel || 'Explore Collection',
@@ -240,7 +240,7 @@ export class HomePage implements OnInit, AfterViewInit {
     {
       label: 'Heritage',
       title: 'About Our Story',
-      description: 'Meet Uttambhagya Jewellers — M/s. Dineshkumar Uttamchand Samdadiya — our philosophy and craftsmanship.',
+      description: 'Meet Uttambhagya Jewellers LLP — our heritage, philosophy and craftsmanship.',
       route: '/about',
       icon: 'auto_stories',
       cta: 'Read Our Story',
@@ -248,7 +248,7 @@ export class HomePage implements OnInit, AfterViewInit {
     {
       label: 'Map',
       title: 'Location & Directions',
-      description: 'Find us at Bazar Peth, Chawdi Chowk, Manchar on the interactive Google Map.',
+      description: 'Find us at H. No. 331, Bazar Peth, Manchar, Ambegaon on the interactive Google Map.',
       route: '/location',
       icon: 'location_on',
       cta: 'Open Map',
@@ -266,7 +266,7 @@ export class HomePage implements OnInit, AfterViewInit {
   ngOnInit(): void {
     this.seo.updatePageMeta(
       'Timeless Elegance. Forever Yours.',
-      'Every Occasion Deserves a Touch of Gold. Visit Uttambhagya Jewellers at Bazar Peth, Chawdi Chowk, Manchar, Pune.',
+      'Every Occasion Deserves a Touch of Gold. Visit Uttambhagya Jewellers LLP at H. No. 331, Bazar Peth, Manchar, Ambegaon, Pune.',
     );
   }
 

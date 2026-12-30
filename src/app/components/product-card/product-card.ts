@@ -122,7 +122,7 @@ export class ProductCard {
   );
   readonly whatsappUrl = computed(() =>
     this.store.buildWhatsAppUrl(
-      `Namaste Uttambhagya Jewellers, I would like to enquire about "${this.product().name}" (${this.categoryName()}).`,
+      `Namaste Uttambhagya Jewellers LLP, I would like to enquire about "${this.product().name}" (${this.categoryName()}).`,
     ),
   );
 }

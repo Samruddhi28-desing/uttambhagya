@@ -32,7 +32,7 @@ import {StoreService} from '../../services/store';
             Google Maps Reviews
           </h1>
           <p class="mt-3 max-w-2xl text-sm sm:text-base text-[#F4F6F3]/75 leading-relaxed">
-            Real reviews from families across Manchar, Ambegaon, and Pune who visited Uttambhagya Jewellers.
+            Real reviews from families across Manchar, Ambegaon, and Pune who visited Uttambhagya Jewellers LLP.
           </p>
         </div>
 
@@ -306,7 +306,7 @@ export class TestimonialsPage implements OnInit {
   ngOnInit(): void {
     this.seo.updatePageMeta(
       'Google Maps Reviews',
-      'Read Google Maps reviews for Uttambhagya Jewellers in Manchar, Pune.',
+      'Read Google Maps reviews for Uttambhagya Jewellers LLP in Manchar, Pune.',
     );
     const existing = this.store.googleReviewsState();
     if (existing?.available && existing.reviews.length > 0) {

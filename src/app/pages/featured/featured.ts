@@ -22,7 +22,7 @@ import {StoreService} from '../../services/store';
           Showroom Showcase
         </h1>
         <p class="mt-3 max-w-2xl text-sm sm:text-base text-[#F4F6F3]/75 leading-relaxed">
-          Handpicked highlights and customer favourites from Uttambhagya Jewellers, Manchar — crafted across bridal sets, traditional gold, and everyday elegance.
+          Handpicked highlights and customer favourites from Uttambhagya Jewellers LLP, Manchar — crafted across bridal sets, traditional gold, and everyday elegance.
         </p>
       </div>
     </section>
@@ -123,7 +123,7 @@ export class FeaturedPage implements OnInit {
   ngOnInit(): void {
     this.seo.updatePageMeta(
       'Featured & Best-Selling Jewellery',
-      'Explore featured collections and best-selling jewellery designs at Uttambhagya Jewellers, Manchar, Pune.',
+      'Explore featured collections and best-selling jewellery designs at Uttambhagya Jewellers LLP, Manchar, Pune.',
     );
   }
 }

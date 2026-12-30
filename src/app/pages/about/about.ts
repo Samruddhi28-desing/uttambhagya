@@ -63,7 +63,7 @@ import {StoreService} from '../../services/store';
           <div class="h-full overflow-hidden border border-[#0F2420]/12 bg-[#0F2420]">
             <img
               [src]="store.storeInfo().storefrontImage"
-              alt="Uttambhagya Jewellers showroom exterior in Manchar"
+              alt="Uttambhagya Jewellers LLP showroom exterior in Manchar"
               referrerpolicy="no-referrer"
               class="h-full w-full object-cover"
             />
@@ -127,7 +127,7 @@ import {StoreService} from '../../services/store';
           <div class="bg-white border border-[#0F2420]/10 overflow-hidden">
             <img
               [src]="store.storeInfo().flyerImage"
-              alt="Uttambhagya Jewellers Suvarna Vruddhi and 916 Hallmark Guarantee"
+              alt="Uttambhagya Jewellers LLP Suvarna Vruddhi and 916 Hallmark Guarantee"
               referrerpolicy="no-referrer"
               class="w-full h-[420px] object-contain bg-[#F4F6F3]"
             />
@@ -140,12 +140,12 @@ import {StoreService} from '../../services/store';
             <div class="bg-white border border-[#0F2420]/10 overflow-hidden">
               <img
                 [src]="store.storeInfo().bannerImage"
-                alt="Uttambhagya Jewellers official banner"
+                alt="Uttambhagya Jewellers LLP official banner"
                 referrerpolicy="no-referrer"
                 class="w-full h-44 object-contain bg-[#0F2420]"
               />
               <div class="p-4 border-t border-[#0F2420]/10 text-xs text-[#0F2420]/75">
-                Official Signage — Bazar Peth, Chawdi Chowk, Manchar
+                Official Signage — H. No. 331, Bazar Peth, Manchar
               </div>
             </div>
 
@@ -195,7 +195,7 @@ export class AboutPage implements OnInit {
   ngOnInit(): void {
     this.seo.updatePageMeta(
       'About Us',
-      'Learn about Uttambhagya Jewellers (M/s. Dineshkumar Uttamchand Samdadiya) in Bazar Peth, Chawdi Chowk, Manchar, Pune.',
+      'Learn about Uttambhagya Jewellers LLP at H. No. 331, Bazar Peth, Manchar, Ambegaon, Pune.',
     );
   }
 }

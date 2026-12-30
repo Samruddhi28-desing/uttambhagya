@@ -30,7 +30,7 @@ import {StoreService} from '../../services/store';
         <p class="mt-3 max-w-2xl text-sm sm:text-base text-[#F4F6F3]/75 leading-relaxed">
           {{
             activeCategory()?.description ||
-              'Explore all 12 curated departments at Uttambhagya Jewellers, Manchar — from 916 hallmarked gold and bridal ensembles to contemporary rings and daily wear.'
+              'Explore all 12 curated departments at Uttambhagya Jewellers LLP, Manchar — from 916 hallmarked gold and bridal ensembles to contemporary rings and daily wear.'
           }}
         </p>
       </div>
@@ -154,7 +154,7 @@ import {StoreService} from '../../services/store';
             {{ activeCategory()?.name || 'Jewellery Collection' }} — Showroom Photographs Coming Soon
           </h2>
           <p class="mt-3 text-sm leading-relaxed text-[#0F2420]/70">
-            We display only authentic showroom pieces and real photographs from Uttambhagya Jewellers. Visit our Manchar showroom or message us on WhatsApp to see today's designs in this category.
+            We display only authentic showroom pieces and real photographs from Uttambhagya Jewellers LLP. Visit our Manchar showroom or message us on WhatsApp to see today's designs in this category.
           </p>
           <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
             <a
@@ -213,7 +213,7 @@ export class CollectionsPage implements OnInit {
   readonly categoryWhatsappHref = computed(() => {
     const name = this.activeCategory()?.name || 'Jewellery Collection';
     return this.store.buildWhatsAppUrl(
-      `Namaste Uttambhagya Jewellers, please share latest showroom designs and availability for ${name}.`,
+      `Namaste Uttambhagya Jewellers LLP, please share latest showroom designs and availability for ${name}.`,
     );
   });
 
@@ -226,7 +226,7 @@ export class CollectionsPage implements OnInit {
         cat ? cat.name : 'Jewellery Collections',
         cat
           ? cat.description
-          : 'Browse all 12 jewellery categories at Uttambhagya Jewellers in Manchar, Pune.',
+          : 'Browse all 12 jewellery categories at Uttambhagya Jewellers LLP in Manchar, Pune.',
       );
     });
 

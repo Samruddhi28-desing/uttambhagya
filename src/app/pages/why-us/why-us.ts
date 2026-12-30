@@ -18,7 +18,7 @@ import {StoreService} from '../../services/store';
           <span>Why Choose Us</span>
         </div>
         <h1 class="mt-3 font-editorial text-4xl sm:text-5xl font-semibold text-white">
-          Why Choose Uttambhagya Jewellers
+          Why Choose Uttambhagya Jewellers LLP
         </h1>
         <p class="mt-3 max-w-2xl text-sm sm:text-base text-[#F4F6F3]/75 leading-relaxed">
           Every promise at our Bazar Peth, Manchar showroom rests on certified purity, honest exchange practices, and warm personal care.
@@ -81,7 +81,7 @@ import {StoreService} from '../../services/store';
         <div class="lg:col-span-6">
           <img
             [src]="store.storeInfo().flyerImage"
-            alt="Uttambhagya Jewellers official Suvarna Vruddhi Yojana and purity guarantee brochure"
+            alt="Uttambhagya Jewellers LLP official Suvarna Vruddhi Yojana and purity guarantee brochure"
             referrerpolicy="no-referrer"
             class="w-full max-h-[520px] object-contain bg-[#F4F6F3] border border-[#0F2420]/10"
           />
@@ -94,7 +94,7 @@ import {StoreService} from '../../services/store';
             Transparent Purity & Monthly Gold Savings in Manchar
           </h2>
           <p class="text-sm sm:text-base leading-relaxed text-[#0F2420]/75">
-            Whether you are shopping for a wedding trousseau, exchanging heirloom gold, or starting your monthly Suvarna Vruddhi plan, our showroom team at Bazar Peth, Chawdi Chowk is here to guide you personally.
+            Whether you are shopping for a wedding trousseau, exchanging heirloom gold, or starting your monthly Suvarna Vruddhi plan, our showroom team at H. No. 331, Bazar Peth, Manchar is here to guide you personally.
           </p>
           <div class="pt-2 flex flex-wrap gap-3">
             <a
@@ -125,14 +125,14 @@ export class WhyUsPage implements OnInit {
 
   readonly whatsappHref = computed(() =>
     this.store.buildWhatsAppUrl(
-      'Namaste Uttambhagya Jewellers, I would like to know more about the Suvarna Vruddhi Yojana (12+1 plan) and your exchange policy.',
+      'Namaste Uttambhagya Jewellers LLP, I would like to know more about the Suvarna Vruddhi Yojana (12+1 plan) and your exchange policy.',
     ),
   );
 
   ngOnInit(): void {
     this.seo.updatePageMeta(
       'Why Choose Us — Purity & Suvarna Vruddhi',
-      '916 BIS Hallmarked purity, zero weight deduction exchange, and Suvarna Vruddhi Yojana (12+1) at Uttambhagya Jewellers, Manchar.',
+      '916 BIS Hallmarked purity, zero weight deduction exchange, and Suvarna Vruddhi Yojana (12+1) at Uttambhagya Jewellers LLP, Manchar.',
     );
   }
 }
