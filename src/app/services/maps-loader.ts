@@ -2,6 +2,7 @@ import {isPlatformBrowser} from '@angular/common';
 import {HttpClient} from '@angular/common/http';
 import {inject, Injectable, PLATFORM_ID, signal} from '@angular/core';
 import {firstValueFrom} from 'rxjs';
+import {GoogleReview, GoogleReviewsResponse} from '../models/store.models';
 
 const CALLBACK_NAME = '__ubjGoogleMapsReady';
 const LOAD_TIMEOUT_MS = 12000;
@@ -156,6 +157,77 @@ export class MapsLoaderService {
     } catch {
       this.error.set(true);
       return false;
+    }
+  }
+
+  async fetchLivePlaceReviews(defaultMapUrl: string): Promise<GoogleReviewsResponse | null> {
+    if (!this.isBrowser) return null;
+    try {
+      const ok = await this.ensureLoaded();
+      if (!ok || !this.hasImportLibrary()) {
+        return null;
+      }
+      const placesLib = (await google.maps.importLibrary('places')) as google.maps.PlacesLibrary;
+      const {places} = await placesLib.Place.searchByText({
+        textQuery: 'Uttambhagya Jewellers Bazar Peth Chawdi Chowk Manchar Pune Maharashtra',
+        fields: [
+          'displayName',
+          'rating',
+          'userRatingCount',
+          'googleMapsURI',
+          'googleMapsLinks',
+          'location',
+          'reviews',
+        ],
+        maxResultCount: 1,
+      });
+
+      const place = places?.[0];
+      if (!place) {
+        return null;
+      }
+
+      const mappedReviews: GoogleReview[] = (place.reviews || [])
+        .map((r) => ({
+          authorName: r.authorAttribution?.displayName?.trim() || 'Google User',
+          authorUri: r.authorAttribution?.uri || undefined,
+          authorPhotoUri: r.authorAttribution?.photoURI || undefined,
+          rating: typeof r.rating === 'number' ? r.rating : 0,
+          text: (r.text || r.originalText || '').trim(),
+          relativePublishTimeDescription: r.relativePublishTimeDescription || undefined,
+          googleMapsUri:
+            r.googleMapsURI ||
+            place.googleMapsLinks?.reviewsURI ||
+            place.googleMapsURI ||
+            defaultMapUrl,
+          flagContentUri: r.flagContentURI || undefined,
+        }))
+        .filter((r) => r.text.length > 0 || r.rating > 0);
+
+      const lat = place.location?.lat();
+      const lng = place.location?.lng();
+      const hasCoords =
+        typeof lat === 'number' &&
+        Number.isFinite(lat) &&
+        typeof lng === 'number' &&
+        Number.isFinite(lng);
+
+      return {
+        available: mappedReviews.length > 0,
+        reason: mappedReviews.length > 0 ? undefined : 'no_reviews',
+        placeName: place.displayName || undefined,
+        rating: typeof place.rating === 'number' ? place.rating : undefined,
+        userRatingCount:
+          typeof place.userRatingCount === 'number' ? place.userRatingCount : undefined,
+        googleMapsUri: place.googleMapsURI || defaultMapUrl,
+        reviewsUri: place.googleMapsLinks?.reviewsURI || place.googleMapsURI || defaultMapUrl,
+        writeAReviewUri:
+          place.googleMapsLinks?.writeAReviewURI || place.googleMapsURI || defaultMapUrl,
+        location: hasCoords ? {latitude: lat, longitude: lng} : undefined,
+        reviews: mappedReviews,
+      };
+    } catch {
+      return null;
     }
   }
 }

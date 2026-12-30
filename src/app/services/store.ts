@@ -1,4 +1,4 @@
-import {isPlatformBrowser} from '@angular/common';
+import {DOCUMENT, isPlatformBrowser} from '@angular/common';
 import {HttpClient} from '@angular/common/http';
 import {
   computed,
@@ -22,6 +22,7 @@ import {
   PublicStoreState,
   StoreInfo,
 } from '../models/store.models';
+import {MapsLoaderService} from './maps-loader';
 
 const GOOGLE_REVIEWS_STATE_KEY = makeStateKey<GoogleReviewsResponse | null>('ubj-google-reviews');
 
@@ -32,8 +33,10 @@ interface SsrRequestContext {
 @Injectable({providedIn: 'root'})
 export class StoreService {
   private readonly http = inject(HttpClient);
+  private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly transferState = inject(TransferState);
+  private readonly mapsLoader = inject(MapsLoaderService);
   private readonly requestContext = inject(REQUEST_CONTEXT, {optional: true}) as SsrRequestContext | null;
   private readonly isBrowser = isPlatformBrowser(this.platformId);
 
@@ -82,6 +85,23 @@ export class StoreService {
       if (transferred) {
         this.googleReviewsState.set(transferred);
         this.syncLocationFromGoogle(transferred);
+        return;
+      }
+    }
+
+    if (this.isBrowser) {
+      try {
+        const stateEl = this.document.getElementById('ng-state');
+        if (stateEl?.textContent) {
+          const parsed = JSON.parse(stateEl.textContent) as Record<string, unknown>;
+          const candidate = parsed['ubj-google-reviews'] as GoogleReviewsResponse | undefined;
+          if (candidate && typeof candidate === 'object' && Array.isArray(candidate.reviews)) {
+            this.googleReviewsState.set(candidate);
+            this.syncLocationFromGoogle(candidate);
+          }
+        }
+      } catch {
+        // Ignore malformed inline state script
       }
     }
   }
@@ -181,22 +201,56 @@ export class StoreService {
 
   async fetchGoogleReviews(forceRefresh = false): Promise<GoogleReviewsResponse> {
     const existing = this.googleReviewsState();
-    if (!forceRefresh && existing && (existing.available || existing.location)) {
+    if (!forceRefresh && existing && existing.available && existing.reviews.length > 0) {
       return existing;
     }
+    const defaultMapUrl =
+      this.storeInfo().mapUrl || 'https://share.google/JYOWfkQmNNIbPhpCI';
     if (!this.isBrowser) {
       return (
         existing || {
           available: false,
           reason: 'error',
-          googleMapsUri: this.storeInfo().mapUrl || 'https://share.google/JYOWfkQmNNIbPhpCI',
+          googleMapsUri: defaultMapUrl,
           reviews: [],
         }
       );
     }
-    const data = await firstValueFrom(this.http.get<GoogleReviewsResponse>('/api/google-reviews'));
-    this.googleReviewsState.set(data);
-    this.syncLocationFromGoogle(data);
-    return data;
+
+    let serverData: GoogleReviewsResponse | null = null;
+    try {
+      const url = forceRefresh
+        ? `/api/google-reviews?refresh=1&t=${Date.now()}`
+        : `/api/google-reviews?t=${Date.now()}`;
+      serverData = await firstValueFrom(this.http.get<GoogleReviewsResponse>(url));
+    } catch {
+      serverData = null;
+    }
+
+    if (serverData && serverData.available && serverData.reviews.length > 0) {
+      this.googleReviewsState.set(serverData);
+      this.syncLocationFromGoogle(serverData);
+      return serverData;
+    }
+
+    // Real client-side Google Maps Places fallback when server proxy fails or returns unavailable
+    const mapsFallback = await this.mapsLoader.fetchLivePlaceReviews(defaultMapUrl);
+    if (mapsFallback && mapsFallback.available && mapsFallback.reviews.length > 0) {
+      this.googleReviewsState.set(mapsFallback);
+      this.syncLocationFromGoogle(mapsFallback);
+      return mapsFallback;
+    }
+
+    const best =
+      serverData ||
+      mapsFallback || {
+        available: false,
+        reason: 'error' as const,
+        googleMapsUri: defaultMapUrl,
+        reviews: [],
+      };
+    this.googleReviewsState.set(best);
+    this.syncLocationFromGoogle(best);
+    return best;
   }
 }

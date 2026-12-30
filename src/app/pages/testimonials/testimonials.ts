@@ -279,7 +279,7 @@ export class TestimonialsPage implements OnInit {
 
   readonly stars = [1, 2, 3, 4, 5];
   readonly googleData = signal<GoogleReviewsResponse | null>(this.store.googleReviewsState());
-  readonly loading = signal<boolean>(!this.store.googleReviewsState());
+  readonly loading = signal<boolean>(!this.store.googleReviewsState()?.available);
   readonly failedAvatars = signal<Record<string, boolean>>({});
 
   readonly googleReviews = computed(() => this.googleData()?.reviews || []);
@@ -305,12 +305,18 @@ export class TestimonialsPage implements OnInit {
       'Read Google Maps reviews for Uttambhagya Jewellers in Manchar, Pune.',
     );
     const existing = this.store.googleReviewsState();
-    if (existing) {
+    if (existing?.available && existing.reviews.length > 0) {
       this.googleData.set(existing);
       this.loading.set(false);
+      return;
     }
-    if (isPlatformBrowser(this.platformId) && (!existing || !existing.available)) {
+    if (existing) {
+      this.googleData.set(existing);
+    }
+    if (isPlatformBrowser(this.platformId)) {
       void this.loadReviews(false);
+    } else {
+      this.loading.set(false);
     }
   }
 

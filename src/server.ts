@@ -87,10 +87,10 @@ function cleanString(value: unknown, maxLen: number): string {
   return value.trim().slice(0, maxLen);
 }
 
-// Cache Google Places API (New) reviews in memory (6h success, 30m failure latch)
+// Cache Google Places API (New) reviews in memory (6h success, 15s transient failure)
 let cachedReviews: {data: GoogleReviewsResponse; expiresAt: number} | null = null;
 const REVIEWS_SUCCESS_TTL_MS = 1000 * 60 * 60 * 6;
-const REVIEWS_FAILURE_TTL_MS = 1000 * 60 * 30;
+const REVIEWS_FAILURE_TTL_MS = 15_000;
 
 interface PlacesReviewPayload {
   rating?: number;
@@ -131,13 +131,20 @@ interface PlacesSearchPayload {
   };
 }
 
-async function fetchLiveGoogleReviews(defaultMapUrl: string): Promise<GoogleReviewsResponse> {
+async function fetchLiveGoogleReviews(
+  defaultMapUrl: string,
+  bypassCache = false,
+): Promise<GoogleReviewsResponse> {
   const now = Date.now();
-  if (cachedReviews && cachedReviews.expiresAt > now) {
+  if (!bypassCache && cachedReviews && cachedReviews.expiresAt > now) {
     return cachedReviews.data;
   }
 
-  const apiKey = (process.env['VITE_GOOGLE_MAPS_API_KEY'] || '').trim();
+  const apiKey = (
+    process.env['VITE_GOOGLE_MAPS_API_KEY'] ||
+    process.env['GOOGLE_MAPS_API_KEY'] ||
+    ''
+  ).trim();
   if (!apiKey) {
     return {
       available: false,
@@ -160,9 +167,11 @@ async function fetchLiveGoogleReviews(defaultMapUrl: string): Promise<GoogleRevi
         textQuery: 'Uttambhagya Jewellers Bazar Peth Chawdi Chowk Manchar Pune Maharashtra',
         maxResultCount: 1,
       }),
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!response.ok) {
+      console.warn(`[google-reviews] Places API returned HTTP ${response.status}`);
       let reason: GoogleReviewsResponse['reason'] = 'error';
       if (response.status === 429) {
         reason = 'quota';
@@ -252,15 +261,19 @@ const angularApp = new AngularNodeAppEngine();
 app.use(express.json({limit: '1mb'}));
 
 app.get('/api/config/public', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store, max-age=0');
   res.json({
-    googleMapsApiKey: process.env['VITE_GOOGLE_MAPS_API_KEY'] || '',
+    googleMapsApiKey:
+      (process.env['VITE_GOOGLE_MAPS_API_KEY'] || process.env['GOOGLE_MAPS_API_KEY'] || '').trim(),
   });
 });
 
-app.get('/api/google-reviews', async (_req, res) => {
+app.get('/api/google-reviews', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, max-age=0');
   const db = loadDatabase();
   const defaultMapUrl = db.storeInfo.mapUrl || 'https://share.google/JYOWfkQmNNIbPhpCI';
-  const data = await fetchLiveGoogleReviews(defaultMapUrl);
+  const bypassCache = req.query['refresh'] === '1';
+  const data = await fetchLiveGoogleReviews(defaultMapUrl, bypassCache);
   res.json(data);
 });
 
