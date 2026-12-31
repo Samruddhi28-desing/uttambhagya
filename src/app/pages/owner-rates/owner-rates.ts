@@ -143,16 +143,14 @@ import {SeoService} from '../../services/seo';
                 Unlocked for {{ metalRates.currentUser()?.email }} · Leave any field blank to show “On Request”.
               </p>
             </div>
-            @if (saveMessage()) {
-              <button
-                type="button"
-                (click)="signOut()"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#0F2420]/20 text-[#0F2420] hover:border-[#0F2420]/40 transition-colors cursor-pointer"
-              >
-                <mat-icon class="!text-[15px]">lock</mat-icon>
-                <span>Lock Editing</span>
-              </button>
-            }
+            <button
+              type="button"
+              (click)="signOut()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium border border-[#0F2420]/20 text-[#0F2420] hover:border-[#0F2420]/45 hover:bg-[#F4F6F3] transition-colors cursor-pointer"
+            >
+              <mat-icon class="!text-[15px] !w-[15px] !h-[15px] leading-none">logout</mat-icon>
+              <span>Log Out</span>
+            </button>
           </div>
 
           <form [formGroup]="rateForm" (ngSubmit)="saveRates()" class="space-y-4">
@@ -162,13 +160,11 @@ import {SeoService} from '../../services/seo';
                   24K Gold (999) / 10g (₹)
                 </span>
                 <input
-                  type="number"
-                  min="1"
-                  max="10000000"
-                  step="1"
+                  type="text"
+                  inputmode="numeric"
                   formControlName="gold24kPer10g"
                   placeholder="e.g. 125500"
-                  class="w-full border border-[#0F2420]/15 bg-[#F4F6F3] px-3 py-2.5 text-sm tabular-nums focus:outline-none focus:border-[#135347]"
+                  class="w-full border border-[#0F2420]/15 bg-[#F4F6F3] px-3 py-2.5 text-sm text-[#0F2420] tabular-nums focus:outline-none focus:border-[#135347]"
                 />
               </label>
 
@@ -177,13 +173,11 @@ import {SeoService} from '../../services/seo';
                   22K Gold (916 BIS) / 10g (₹)
                 </span>
                 <input
-                  type="number"
-                  min="1"
-                  max="10000000"
-                  step="1"
+                  type="text"
+                  inputmode="numeric"
                   formControlName="gold22kPer10g"
                   placeholder="e.g. 115000"
-                  class="w-full border border-[#0F2420]/15 bg-[#F4F6F3] px-3 py-2.5 text-sm tabular-nums focus:outline-none focus:border-[#135347]"
+                  class="w-full border border-[#0F2420]/15 bg-[#F4F6F3] px-3 py-2.5 text-sm text-[#0F2420] tabular-nums focus:outline-none focus:border-[#135347]"
                 />
               </label>
 
@@ -192,13 +186,11 @@ import {SeoService} from '../../services/seo';
                   18K Gold (750) / 10g (₹)
                 </span>
                 <input
-                  type="number"
-                  min="1"
-                  max="10000000"
-                  step="1"
+                  type="text"
+                  inputmode="numeric"
                   formControlName="gold18kPer10g"
                   placeholder="e.g. 94000"
-                  class="w-full border border-[#0F2420]/15 bg-[#F4F6F3] px-3 py-2.5 text-sm tabular-nums focus:outline-none focus:border-[#135347]"
+                  class="w-full border border-[#0F2420]/15 bg-[#F4F6F3] px-3 py-2.5 text-sm text-[#0F2420] tabular-nums focus:outline-none focus:border-[#135347]"
                 />
               </label>
 
@@ -207,13 +199,11 @@ import {SeoService} from '../../services/seo';
                   Silver (999) / 1 kg (₹)
                 </span>
                 <input
-                  type="number"
-                  min="1"
-                  max="10000000"
-                  step="1"
+                  type="text"
+                  inputmode="numeric"
                   formControlName="silverPer1kg"
                   placeholder="e.g. 150000"
-                  class="w-full border border-[#0F2420]/15 bg-[#F4F6F3] px-3 py-2.5 text-sm tabular-nums focus:outline-none focus:border-[#135347]"
+                  class="w-full border border-[#0F2420]/15 bg-[#F4F6F3] px-3 py-2.5 text-sm text-[#0F2420] tabular-nums focus:outline-none focus:border-[#135347]"
                 />
               </label>
 
@@ -222,13 +212,11 @@ import {SeoService} from '../../services/seo';
                   Silver (999) / 10g (₹, optional)
                 </span>
                 <input
-                  type="number"
-                  min="1"
-                  max="10000000"
-                  step="1"
+                  type="text"
+                  inputmode="numeric"
                   formControlName="silverPer10g"
                   placeholder="Auto from 1 kg"
-                  class="w-full border border-[#0F2420]/15 bg-[#F4F6F3] px-3 py-2.5 text-sm tabular-nums focus:outline-none focus:border-[#135347]"
+                  class="w-full border border-[#0F2420]/15 bg-[#F4F6F3] px-3 py-2.5 text-sm text-[#0F2420] tabular-nums focus:outline-none focus:border-[#135347]"
                 />
               </label>
 
@@ -241,7 +229,7 @@ import {SeoService} from '../../services/seo';
                   maxlength="60"
                   formControlName="updatedLabel"
                   placeholder="e.g. 31 Dec 2026"
-                  class="w-full border border-[#0F2420]/15 bg-[#F4F6F3] px-3 py-2.5 text-sm focus:outline-none focus:border-[#135347]"
+                  class="w-full border border-[#0F2420]/15 bg-[#F4F6F3] px-3 py-2.5 text-sm text-[#0F2420] focus:outline-none focus:border-[#135347]"
                 />
               </label>
             </div>
@@ -394,16 +382,27 @@ export class OwnerRatesPage implements OnInit {
   async saveRates(): Promise<void> {
     this.saveMessage.set('');
     this.saveError.set('');
-    this.saving.set(true);
 
     const raw = this.rateForm.getRawValue();
+    const g24 = this.parseRateField(raw.gold24kPer10g);
+    const g22 = this.parseRateField(raw.gold22kPer10g);
+    const g18 = this.parseRateField(raw.gold18kPer10g);
+    const s1kg = this.parseRateField(raw.silverPer1kg);
+    const s10g = this.parseRateField(raw.silverPer10g);
+
+    if (!g24.valid || !g22.valid || !g18.valid || !s1kg.valid || !s10g.valid) {
+      this.saveError.set('Please enter valid numbers between ₹1 and ₹1,00,00,000 (leave blank for On Request).');
+      return;
+    }
+
+    this.saving.set(true);
     try {
       const saved = await this.metalRates.saveRates({
-        gold24kPer10g: this.parseNum(raw.gold24kPer10g),
-        gold22kPer10g: this.parseNum(raw.gold22kPer10g),
-        gold18kPer10g: this.parseNum(raw.gold18kPer10g),
-        silverPer1kg: this.parseNum(raw.silverPer1kg),
-        silverPer10g: this.parseNum(raw.silverPer10g),
+        gold24kPer10g: g24.value,
+        gold22kPer10g: g22.value,
+        gold18kPer10g: g18.value,
+        silverPer1kg: s1kg.value,
+        silverPer10g: s10g.value,
         updatedLabel: (raw.updatedLabel || '').trim(),
         note: (raw.note || '').trim(),
       });
@@ -470,11 +469,18 @@ export class OwnerRatesPage implements OnInit {
     });
   }
 
-  private parseNum(value: unknown): number | null {
-    if (value === null || value === undefined || String(value).trim() === '') {
-      return null;
+  private parseRateField(value: unknown): {valid: true; value: number | null} | {valid: false} {
+    if (value === null || value === undefined) {
+      return {valid: true, value: null};
     }
-    const num = Number(value);
-    return Number.isFinite(num) && num > 0 && num <= 10_000_000 ? Math.round(num) : null;
+    const cleaned = String(value).replace(/[₹,\s]/g, '');
+    if (cleaned === '') {
+      return {valid: true, value: null};
+    }
+    const num = Number(cleaned);
+    if (!Number.isFinite(num) || num <= 0 || num > 10_000_000) {
+      return {valid: false};
+    }
+    return {valid: true, value: Math.round(num)};
   }
 }

@@ -17,6 +17,7 @@ import {StoreService} from '../../services/store';
 type AutoSaveState = 'idle' | 'dirty' | 'saving' | 'saved' | 'error';
 
 const DEFAULT_NOTE = 'Please confirm today’s exact billing rate at our Manchar showroom.';
+const MAX_RATE = 10_000_000;
 
 @Component({
   selector: 'app-live-rates',
@@ -99,10 +100,7 @@ const DEFAULT_NOTE = 'Please confirm today’s exact billing rate at our Manchar
                 <div class="mt-2 flex items-center gap-1 border-b border-[#0F2420]/20 focus-within:border-[#135347] pb-1">
                   <span class="font-editorial text-xl sm:text-2xl font-semibold text-[#0F2420]/70">₹</span>
                   <input
-                    type="number"
-                    min="1"
-                    max="10000000"
-                    step="1"
+                    type="text"
                     inputmode="numeric"
                     formControlName="gold24kPer10g"
                     (blur)="saveNow()"
@@ -121,10 +119,7 @@ const DEFAULT_NOTE = 'Please confirm today’s exact billing rate at our Manchar
                 <div class="mt-2 flex items-center gap-1 border-b border-white/25 focus-within:border-[#DBC187] pb-1">
                   <span class="font-editorial text-xl sm:text-2xl font-semibold text-[#DBC187]">₹</span>
                   <input
-                    type="number"
-                    min="1"
-                    max="10000000"
-                    step="1"
+                    type="text"
                     inputmode="numeric"
                     formControlName="gold22kPer10g"
                     (blur)="saveNow()"
@@ -143,10 +138,7 @@ const DEFAULT_NOTE = 'Please confirm today’s exact billing rate at our Manchar
                 <div class="mt-2 flex items-center gap-1 border-b border-[#0F2420]/20 focus-within:border-[#135347] pb-1">
                   <span class="font-editorial text-xl sm:text-2xl font-semibold text-[#0F2420]/70">₹</span>
                   <input
-                    type="number"
-                    min="1"
-                    max="10000000"
-                    step="1"
+                    type="text"
                     inputmode="numeric"
                     formControlName="gold18kPer10g"
                     (blur)="saveNow()"
@@ -165,10 +157,7 @@ const DEFAULT_NOTE = 'Please confirm today’s exact billing rate at our Manchar
                 <div class="mt-2 flex items-center gap-1 border-b border-[#0F2420]/20 focus-within:border-[#135347] pb-1">
                   <span class="font-editorial text-xl sm:text-2xl font-semibold text-[#0F2420]/70">₹</span>
                   <input
-                    type="number"
-                    min="1"
-                    max="10000000"
-                    step="1"
+                    type="text"
                     inputmode="numeric"
                     formControlName="silverPer1kg"
                     (blur)="saveNow()"
@@ -367,7 +356,8 @@ export class LiveRates {
         return;
       }
       this.hasLocalEdits = true;
-      this.liveSilver1kg.set(this.parseNum(val.silverPer1kg));
+      const parsedSilver = this.parseRateField(val.silverPer1kg);
+      this.liveSilver1kg.set(parsedSilver.valid ? parsedSilver.value : null);
       if (this.saveState() !== 'saving') {
         this.saveState.set('dirty');
       }
@@ -394,10 +384,21 @@ export class LiveRates {
     }
 
     const raw = this.rateForm.getRawValue();
-    const gold24kPer10g = this.parseNum(raw.gold24kPer10g);
-    const gold22kPer10g = this.parseNum(raw.gold22kPer10g);
-    const gold18kPer10g = this.parseNum(raw.gold18kPer10g);
-    const silverPer1kg = this.parseNum(raw.silverPer1kg);
+    const g24 = this.parseRateField(raw.gold24kPer10g);
+    const g22 = this.parseRateField(raw.gold22kPer10g);
+    const g18 = this.parseRateField(raw.gold18kPer10g);
+    const s1kg = this.parseRateField(raw.silverPer1kg);
+
+    if (!g24.valid || !g22.valid || !g18.valid || !s1kg.valid) {
+      this.saveState.set('error');
+      this.saveError.set('Enter valid rates between ₹1 and ₹1,00,00,000');
+      return;
+    }
+
+    const gold24kPer10g = g24.value;
+    const gold22kPer10g = g22.value;
+    const gold18kPer10g = g18.value;
+    const silverPer1kg = s1kg.value;
     const silverPer10g = silverPer1kg !== null ? Math.round(silverPer1kg / 100) : null;
     const rawLabel = (raw.updatedLabel || '').trim().slice(0, 60);
     const updatedLabel = rawLabel || this.todayIstLabel();
@@ -435,9 +436,16 @@ export class LiveRates {
         note,
       });
       this.lastSavedSignature = sig;
-      if (!rawLabel) {
-        this.rateForm.patchValue({updatedLabel}, {emitEvent: false});
-      }
+      this.rateForm.patchValue(
+        {
+          gold24kPer10g: gold24kPer10g !== null ? String(gold24kPer10g) : '',
+          gold22kPer10g: gold22kPer10g !== null ? String(gold22kPer10g) : '',
+          gold18kPer10g: gold18kPer10g !== null ? String(gold18kPer10g) : '',
+          silverPer1kg: silverPer1kg !== null ? String(silverPer1kg) : '',
+          updatedLabel,
+        },
+        {emitEvent: false},
+      );
       this.hasLocalEdits = false;
       this.saveState.set('saved');
     } catch (error) {
@@ -492,14 +500,18 @@ export class LiveRates {
     }).format(new Date());
   }
 
-  private parseNum(value: unknown): number | null {
-    if (value === null || value === undefined || String(value).trim() === '') {
-      return null;
+  private parseRateField(value: unknown): {valid: true; value: number | null} | {valid: false} {
+    if (value === null || value === undefined) {
+      return {valid: true, value: null};
     }
-    const num = Number(value);
-    if (!Number.isFinite(num) || num <= 0 || num > 10_000_000) {
-      return null;
+    const cleaned = String(value).replace(/[₹,\s]/g, '');
+    if (cleaned === '') {
+      return {valid: true, value: null};
     }
-    return Math.round(num);
+    const num = Number(cleaned);
+    if (!Number.isFinite(num) || num <= 0 || num > MAX_RATE) {
+      return {valid: false};
+    }
+    return {valid: true, value: Math.round(num)};
   }
 }
