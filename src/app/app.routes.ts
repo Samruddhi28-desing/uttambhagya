@@ -55,6 +55,11 @@ export const routes: Routes = [
       import('./pages/contact/contact').then((m) => m.ContactPage),
   },
   {
+    path: 'owner-rates',
+    loadComponent: () =>
+      import('./pages/owner-rates/owner-rates').then((m) => m.OwnerRatesPage),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

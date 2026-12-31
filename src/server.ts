@@ -13,10 +13,12 @@ import {
   CustomerEnquiry,
   GoogleReview,
   GoogleReviewsResponse,
+  MetalRatesResponse,
   PublicStoreState,
 } from './app/models/store.models';
 
 interface PersistedDatabase extends PublicStoreState {
+  metalRates?: MetalRatesResponse;
   enquiries: CustomerEnquiry[];
 }
 
@@ -66,6 +68,7 @@ function loadDatabase(): PersistedDatabase {
             },
           }
         : INITIAL_STORE_STATE.storeInfo,
+      metalRates: parsed.metalRates,
       enquiries: Array.isArray(parsed.enquiries) ? parsed.enquiries : [],
     };
   } catch {
@@ -268,6 +271,46 @@ app.get('/api/config/public', (_req, res) => {
   });
 });
 
+function toNullablePositiveNumber(val: unknown): number | null {
+  if (val === null || val === undefined || val === '') {
+    return null;
+  }
+  const num = Number(val);
+  return Number.isFinite(num) && num > 0 ? Math.round(num) : null;
+}
+
+function getManualMetalRates(): MetalRatesResponse {
+  const db = loadDatabase();
+  const m = db.metalRates;
+  const gold24kPer10g = toNullablePositiveNumber(m?.gold24kPer10g);
+  const gold22kPer10g = toNullablePositiveNumber(m?.gold22kPer10g);
+  const gold18kPer10g = toNullablePositiveNumber(m?.gold18kPer10g);
+  const silverPer1kg = toNullablePositiveNumber(m?.silverPer1kg);
+  const silverPer10g =
+    toNullablePositiveNumber(m?.silverPer10g) ??
+    (silverPer1kg !== null ? Math.round(silverPer1kg / 100) : null);
+
+  const available = Boolean(
+    gold24kPer10g !== null ||
+      gold22kPer10g !== null ||
+      gold18kPer10g !== null ||
+      silverPer1kg !== null ||
+      silverPer10g !== null,
+  );
+
+  return {
+    available,
+    gold24kPer10g,
+    gold22kPer10g,
+    gold18kPer10g,
+    silverPer1kg,
+    silverPer10g,
+    updatedAt: typeof m?.updatedAt === 'string' ? m.updatedAt : '',
+    note: typeof m?.note === 'string' ? m.note : '',
+    source: 'manual',
+  };
+}
+
 app.get('/api/google-reviews', async (req, res) => {
   res.setHeader('Cache-Control', 'no-store, max-age=0');
   const db = loadDatabase();
@@ -275,6 +318,11 @@ app.get('/api/google-reviews', async (req, res) => {
   const bypassCache = req.query['refresh'] === '1';
   const data = await fetchLiveGoogleReviews(defaultMapUrl, bypassCache);
   res.json(data);
+});
+
+app.get('/api/metal-rates', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store, max-age=0');
+  res.json(getManualMetalRates());
 });
 
 app.get('/api/store', (_req, res) => {
@@ -347,6 +395,9 @@ app.use(async (req, res, next) => {
       const defaultMapUrl = db.storeInfo.mapUrl || 'https://share.google/JYOWfkQmNNIbPhpCI';
       const googleReviews = await fetchLiveGoogleReviews(defaultMapUrl);
       requestContext = {googleReviews};
+    } else if (path === '/' || path === '') {
+      const metalRates = getManualMetalRates();
+      requestContext = {metalRates};
     }
     const response = await angularApp.handle(req, requestContext);
     if (response) {

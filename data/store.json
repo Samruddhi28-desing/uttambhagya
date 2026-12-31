@@ -1008,5 +1008,16 @@
       "customerRelationships": "Through personalized consultations and our Suvarna Vruddhi Yojana (12 monthly installments with 1 bonus installment from our showroom), we help families celebrate life's moments with peace of mind."
     }
   },
+  "metalRates": {
+    "available": false,
+    "gold24kPer10g": null,
+    "gold22kPer10g": null,
+    "gold18kPer10g": null,
+    "silverPer1kg": null,
+    "silverPer10g": null,
+    "updatedAt": "",
+    "note": "Please confirm today’s exact billing rate at our Manchar showroom.",
+    "source": "manual"
+  },
   "enquiries": []
 }

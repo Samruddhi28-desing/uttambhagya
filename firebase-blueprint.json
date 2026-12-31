@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "MetalRates": {
+      "title": "MetalRates",
+      "description": "Manually published daily showroom gold and silver rates for Uttambhagya Jewellers LLP.",
+      "type": "object",
+      "properties": {
+        "gold24kPer10g": {
+          "type": "number",
+          "description": "24K (999) gold rate per 10 grams in INR, or null when On Request."
+        },
+        "gold22kPer10g": {
+          "type": "number",
+          "description": "22K (916 BIS) gold rate per 10 grams in INR, or null when On Request."
+        },
+        "gold18kPer10g": {
+          "type": "number",
+          "description": "18K (750) gold rate per 10 grams in INR, or null when On Request."
+        },
+        "silverPer1kg": {
+          "type": "number",
+          "description": "999 silver rate per 1 kg in INR, or null when On Request."
+        },
+        "silverPer10g": {
+          "type": "number",
+          "description": "999 silver rate per 10 grams in INR, or null when On Request."
+        },
+        "updatedLabel": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Human-readable showroom date or session label."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Short note displayed below the rate cards."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner who last published the rates."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when rates were saved."
+        }
+      },
+      "required": [
+        "gold24kPer10g",
+        "gold22kPer10g",
+        "gold18kPer10g",
+        "silverPer1kg",
+        "silverPer10g",
+        "updatedLabel",
+        "note",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Authorized showroom owner/admin marker document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["owner"],
+          "description": "Authorized role marker."
+        }
+      },
+      "required": ["role"]
+    }
+  },
+  "firestore": {
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/MetalRates" },
+      "description": "Publicly readable daily showroom rates at /settings/metalRates; writes restricted to verified owner/admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Server-managed owner/admin role allowlist; no client writes permitted."
+    }
+  }
+}

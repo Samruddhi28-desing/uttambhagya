@@ -131,3 +131,16 @@ export interface GoogleReviewsResponse {
   };
   reviews: GoogleReview[];
 }
+
+export interface MetalRatesResponse {
+  available: boolean;
+  gold24kPer10g: number | null;
+  gold22kPer10g: number | null;
+  gold18kPer10g: number | null;
+  silverPer1kg: number | null;
+  silverPer10g: number | null;
+  updatedAt?: string;
+  note?: string;
+  source?: 'manual';
+}
+

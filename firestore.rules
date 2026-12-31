@@ -1,0 +1,117 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwnerAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email == 'yashsamdadia5@yahoo.com' &&
+          request.auth.token.firebase.sign_in_provider == 'password') ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOptionalRate(val) {
+      return val == null || (val is number && val > 0 && val <= 10000000);
+    }
+
+    function isValidMetalRates(data) {
+      return data.keys().hasAll([
+          'gold24kPer10g',
+          'gold22kPer10g',
+          'gold18kPer10g',
+          'silverPer1kg',
+          'silverPer10g',
+          'updatedLabel',
+          'note',
+          'updatedByUid',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'gold24kPer10g',
+          'gold22kPer10g',
+          'gold18kPer10g',
+          'silverPer1kg',
+          'silverPer10g',
+          'updatedLabel',
+          'note',
+          'updatedByUid',
+          'updatedAt'
+        ]) &&
+        isOptionalRate(data.gold24kPer10g) &&
+        isOptionalRate(data.gold22kPer10g) &&
+        isOptionalRate(data.gold18kPer10g) &&
+        isOptionalRate(data.silverPer1kg) &&
+        isOptionalRate(data.silverPer10g) &&
+        data.updatedLabel is string && data.updatedLabel.size() <= 60 &&
+        data.note is string && data.note.size() <= 200 &&
+        data.updatedByUid is string &&
+        data.updatedByUid.size() > 0 &&
+        data.updatedByUid.size() <= 128 &&
+        data.updatedByUid.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.updatedByUid == request.auth.uid &&
+        data.updatedAt == request.time;
+    }
+
+    match /settings/{settingId} {
+      // Public visitors may read today's published rates only (no collection list)
+      allow get: if isValidId(settingId) && settingId == 'metalRates';
+      allow list: if false;
+
+      // Only the password-authenticated client owner/admin may create or update rates
+      allow create: if isSignedIn() &&
+        isValidId(settingId) &&
+        settingId == 'metalRates' &&
+        isValidMetalRates(incoming()) &&
+        isOwnerAdmin();
+
+      allow update: if isSignedIn() &&
+        isValidId(settingId) &&
+        settingId == 'metalRates' &&
+        isValidMetalRates(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'gold24kPer10g',
+          'gold22kPer10g',
+          'gold18kPer10g',
+          'silverPer1kg',
+          'silverPer10g',
+          'updatedLabel',
+          'note',
+          'updatedByUid',
+          'updatedAt'
+        ]) &&
+        isOwnerAdmin();
+
+      allow delete: if false;
+    }
+
+    match /admins/{userId} {
+      allow get: if isValidId(userId) &&
+        isSignedIn() &&
+        (request.auth.uid == userId ||
+          (request.auth.token.email == 'yashsamdadia5@yahoo.com' &&
+            request.auth.token.firebase.sign_in_provider == 'password'));
+      allow list, create, update, delete: if false;
+    }
+  }
+}

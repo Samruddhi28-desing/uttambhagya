@@ -147,7 +147,16 @@ import {BrandLotus} from '../brand-lotus/brand-lotus';
           <p>
             © 2026 {{ store.storeInfo().brandName }} · {{ store.storeInfo().addressLine1 }}.
           </p>
-          <p>916 BIS Hallmarked Jewellery · Suvarna Vruddhi Yojana</p>
+          <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <p>916 BIS Hallmarked Jewellery · Suvarna Vruddhi Yojana</p>
+            <a
+              routerLink="/owner-rates"
+              class="text-[#F4F6F3]/40 hover:text-[#DBC187] transition-colors inline-flex items-center gap-1"
+            >
+              <mat-icon class="!text-[12px] !w-[12px] !h-[12px] leading-none">tune</mat-icon>
+              <span>Owner</span>
+            </a>
+          </div>
         </div>
       </div>
     </footer>

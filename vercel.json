@@ -7,6 +7,9 @@
   "functions": {
     "api/store.js": {
       "includeFiles": "data/store.json"
+    },
+    "api/metal-rates.js": {
+      "includeFiles": "data/store.json"
     }
   },
   "rewrites": [
