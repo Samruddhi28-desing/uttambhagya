@@ -91,8 +91,8 @@ const MAX_RATE = 10_000_000;
         <!-- Rates Grid: clean read-only for customers; inline auto-save inputs for unlocked owner -->
         @if (metalRates.isAuthorizedOwner()) {
           <form [formGroup]="rateForm" (ngSubmit)="saveNow()" class="mt-6 space-y-4">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
-              <!-- 24K Gold -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+              <!-- 24K Gold 999 -->
               <label class="block border border-[#BA9449]/45 bg-[#F4F6F3] p-4 sm:p-5 focus-within:border-[#135347] transition-colors">
                 <span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0F2420]/65">
                   Gold 24K · 999
@@ -103,6 +103,25 @@ const MAX_RATE = 10_000_000;
                     type="text"
                     inputmode="numeric"
                     formControlName="gold24kPer10g"
+                    (blur)="saveNow()"
+                    placeholder="On Request"
+                    class="w-full bg-transparent font-editorial text-2xl sm:text-3xl font-semibold text-[#0F2420] tabular-nums focus:outline-none placeholder:text-base placeholder:font-sans placeholder:font-normal placeholder:text-[#0F2420]/40"
+                  />
+                </div>
+                <span class="mt-1.5 block text-xs text-[#0F2420]/60">per 10 grams</span>
+              </label>
+
+              <!-- 24K Gold 995 -->
+              <label class="block border border-[#BA9449]/45 bg-[#F4F6F3] p-4 sm:p-5 focus-within:border-[#135347] transition-colors">
+                <span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0F2420]/65">
+                  Gold 24K · 995
+                </span>
+                <div class="mt-2 flex items-center gap-1 border-b border-[#0F2420]/20 focus-within:border-[#135347] pb-1">
+                  <span class="font-editorial text-xl sm:text-2xl font-semibold text-[#0F2420]/70">₹</span>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    formControlName="gold24k995Per10g"
                     (blur)="saveNow()"
                     placeholder="On Request"
                     class="w-full bg-transparent font-editorial text-2xl sm:text-3xl font-semibold text-[#0F2420] tabular-nums focus:outline-none placeholder:text-base placeholder:font-sans placeholder:font-normal placeholder:text-[#0F2420]/40"
@@ -217,14 +236,25 @@ const MAX_RATE = 10_000_000;
             }
           </form>
         } @else {
-          <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
-            <!-- 24K Gold -->
+          <div class="mt-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            <!-- 24K Gold 999 -->
             <div class="border border-[#0F2420]/10 bg-[#F4F6F3] p-4 sm:p-5">
               <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0F2420]/60">
                 Gold 24K · 999
               </p>
               <p class="mt-2 font-editorial text-2xl sm:text-3xl font-semibold text-[#0F2420] tabular-nums">
                 {{ metalRates.formatInr(metalRates.rates().gold24kPer10g) }}
+              </p>
+              <p class="mt-1 text-xs text-[#0F2420]/60">per 10 grams</p>
+            </div>
+
+            <!-- 24K Gold 995 -->
+            <div class="border border-[#0F2420]/10 bg-[#F4F6F3] p-4 sm:p-5">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0F2420]/60">
+                Gold 24K · 995
+              </p>
+              <p class="mt-2 font-editorial text-2xl sm:text-3xl font-semibold text-[#0F2420] tabular-nums">
+                {{ metalRates.formatInr(metalRates.rates().gold24k995Per10g) }}
               </p>
               <p class="mt-1 text-xs text-[#0F2420]/60">per 10 grams</p>
             </div>
@@ -294,6 +324,7 @@ export class LiveRates {
 
   readonly rateForm = this.fb.group({
     gold24kPer10g: [''],
+    gold24k995Per10g: [''],
     gold22kPer10g: [''],
     gold18kPer10g: [''],
     silverPer1kg: [''],
@@ -325,8 +356,10 @@ export class LiveRates {
       }
 
       const normalizedNote = (current.note || '').trim().slice(0, 200) || DEFAULT_NOTE;
+      const g24_995 = current.gold24k995Per10g ?? null;
       const sig = this.buildSignature(
         current.gold24kPer10g,
+        g24_995,
         current.gold22kPer10g,
         current.gold18kPer10g,
         current.silverPer1kg,
@@ -341,6 +374,7 @@ export class LiveRates {
       this.rateForm.patchValue(
         {
           gold24kPer10g: current.gold24kPer10g !== null ? String(current.gold24kPer10g) : '',
+          gold24k995Per10g: g24_995 !== null ? String(g24_995) : '',
           gold22kPer10g: current.gold22kPer10g !== null ? String(current.gold22kPer10g) : '',
           gold18kPer10g: current.gold18kPer10g !== null ? String(current.gold18kPer10g) : '',
           silverPer1kg: current.silverPer1kg !== null ? String(current.silverPer1kg) : '',
@@ -385,17 +419,19 @@ export class LiveRates {
 
     const raw = this.rateForm.getRawValue();
     const g24 = this.parseRateField(raw.gold24kPer10g);
+    const g24_995 = this.parseRateField(raw.gold24k995Per10g);
     const g22 = this.parseRateField(raw.gold22kPer10g);
     const g18 = this.parseRateField(raw.gold18kPer10g);
     const s1kg = this.parseRateField(raw.silverPer1kg);
 
-    if (!g24.valid || !g22.valid || !g18.valid || !s1kg.valid) {
+    if (!g24.valid || !g24_995.valid || !g22.valid || !g18.valid || !s1kg.valid) {
       this.saveState.set('error');
       this.saveError.set('Enter valid rates between ₹1 and ₹1,00,00,000');
       return;
     }
 
     const gold24kPer10g = g24.value;
+    const gold24k995Per10g = g24_995.value;
     const gold22kPer10g = g22.value;
     const gold18kPer10g = g18.value;
     const silverPer1kg = s1kg.value;
@@ -406,6 +442,7 @@ export class LiveRates {
 
     const sig = this.buildSignature(
       gold24kPer10g,
+      gold24k995Per10g,
       gold22kPer10g,
       gold18kPer10g,
       silverPer1kg,
@@ -428,6 +465,7 @@ export class LiveRates {
     try {
       await this.metalRates.saveRates({
         gold24kPer10g,
+        gold24k995Per10g,
         gold22kPer10g,
         gold18kPer10g,
         silverPer1kg,
@@ -439,6 +477,7 @@ export class LiveRates {
       this.rateForm.patchValue(
         {
           gold24kPer10g: gold24kPer10g !== null ? String(gold24kPer10g) : '',
+          gold24k995Per10g: gold24k995Per10g !== null ? String(gold24k995Per10g) : '',
           gold22kPer10g: gold22kPer10g !== null ? String(gold22kPer10g) : '',
           gold18kPer10g: gold18kPer10g !== null ? String(gold18kPer10g) : '',
           silverPer1kg: silverPer1kg !== null ? String(silverPer1kg) : '',
@@ -482,13 +521,14 @@ export class LiveRates {
 
   private buildSignature(
     g24: number | null,
+    g24_995: number | null,
     g22: number | null,
     g18: number | null,
     s1kg: number | null,
     label: string,
     note: string,
   ): string {
-    return `${g24 ?? ''}|${g22 ?? ''}|${g18 ?? ''}|${s1kg ?? ''}|${label}|${note}`;
+    return `${g24 ?? ''}|${g24_995 ?? ''}|${g22 ?? ''}|${g18 ?? ''}|${s1kg ?? ''}|${label}|${note}`;
   }
 
   private todayIstLabel(): string {

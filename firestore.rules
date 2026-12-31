@@ -49,6 +49,7 @@ service cloud.firestore {
         ]) &&
         data.keys().hasOnly([
           'gold24kPer10g',
+          'gold24k995Per10g',
           'gold22kPer10g',
           'gold18kPer10g',
           'silverPer1kg',
@@ -59,6 +60,7 @@ service cloud.firestore {
           'updatedAt'
         ]) &&
         isOptionalRate(data.gold24kPer10g) &&
+        (!('gold24k995Per10g' in data) || isOptionalRate(data.gold24k995Per10g)) &&
         isOptionalRate(data.gold22kPer10g) &&
         isOptionalRate(data.gold18kPer10g) &&
         isOptionalRate(data.silverPer1kg) &&
@@ -91,6 +93,7 @@ service cloud.firestore {
         isValidMetalRates(incoming()) &&
         incoming().diff(existing()).affectedKeys().hasOnly([
           'gold24kPer10g',
+          'gold24k995Per10g',
           'gold22kPer10g',
           'gold18kPer10g',
           'silverPer1kg',

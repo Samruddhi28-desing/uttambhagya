@@ -9,6 +9,10 @@
           "type": "number",
           "description": "24K (999) gold rate per 10 grams in INR, or null when On Request."
         },
+        "gold24k995Per10g": {
+          "type": "number",
+          "description": "24K (995) gold rate per 10 grams in INR, or null when On Request."
+        },
         "gold22kPer10g": {
           "type": "number",
           "description": "22K (916 BIS) gold rate per 10 grams in INR, or null when On Request."

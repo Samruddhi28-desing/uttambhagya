@@ -24,6 +24,7 @@ module.exports = function handler(req, res) {
     const m = parsed && parsed.metalRates ? parsed.metalRates : {};
 
     const gold24kPer10g = toNullablePositiveNumber(m.gold24kPer10g);
+    const gold24k995Per10g = toNullablePositiveNumber(m.gold24k995Per10g);
     const gold22kPer10g = toNullablePositiveNumber(m.gold22kPer10g);
     const gold18kPer10g = toNullablePositiveNumber(m.gold18kPer10g);
     const silverPer1kg = toNullablePositiveNumber(m.silverPer1kg);
@@ -33,6 +34,7 @@ module.exports = function handler(req, res) {
 
     const available = Boolean(
       gold24kPer10g !== null ||
+        gold24k995Per10g !== null ||
         gold22kPer10g !== null ||
         gold18kPer10g !== null ||
         silverPer1kg !== null ||
@@ -44,6 +46,7 @@ module.exports = function handler(req, res) {
       JSON.stringify({
         available,
         gold24kPer10g,
+        gold24k995Per10g,
         gold22kPer10g,
         gold18kPer10g,
         silverPer1kg,
@@ -59,6 +62,7 @@ module.exports = function handler(req, res) {
       JSON.stringify({
         available: false,
         gold24kPer10g: null,
+        gold24k995Per10g: null,
         gold22kPer10g: null,
         gold18kPer10g: null,
         silverPer1kg: null,

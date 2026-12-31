@@ -170,6 +170,19 @@ import {SeoService} from '../../services/seo';
 
               <label class="block">
                 <span class="block text-[11px] font-semibold uppercase tracking-wider text-[#0F2420]/70 mb-1">
+                  24K Gold (995) / 10g (₹)
+                </span>
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  formControlName="gold24k995Per10g"
+                  placeholder="e.g. 124900"
+                  class="w-full border border-[#0F2420]/15 bg-[#F4F6F3] px-3 py-2.5 text-sm text-[#0F2420] tabular-nums focus:outline-none focus:border-[#135347]"
+                />
+              </label>
+
+              <label class="block">
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-[#0F2420]/70 mb-1">
                   22K Gold (916 BIS) / 10g (₹)
                 </span>
                 <input
@@ -300,6 +313,7 @@ export class OwnerRatesPage implements OnInit {
 
   readonly rateForm = this.fb.group({
     gold24kPer10g: [''],
+    gold24k995Per10g: [''],
     gold22kPer10g: [''],
     gold18kPer10g: [''],
     silverPer1kg: [''],
@@ -316,6 +330,7 @@ export class OwnerRatesPage implements OnInit {
         this.formInitialized = true;
         this.populateForm(
           current.gold24kPer10g,
+          current.gold24k995Per10g ?? null,
           current.gold22kPer10g,
           current.gold18kPer10g,
           current.silverPer1kg,
@@ -385,12 +400,13 @@ export class OwnerRatesPage implements OnInit {
 
     const raw = this.rateForm.getRawValue();
     const g24 = this.parseRateField(raw.gold24kPer10g);
+    const g24_995 = this.parseRateField(raw.gold24k995Per10g);
     const g22 = this.parseRateField(raw.gold22kPer10g);
     const g18 = this.parseRateField(raw.gold18kPer10g);
     const s1kg = this.parseRateField(raw.silverPer1kg);
     const s10g = this.parseRateField(raw.silverPer10g);
 
-    if (!g24.valid || !g22.valid || !g18.valid || !s1kg.valid || !s10g.valid) {
+    if (!g24.valid || !g24_995.valid || !g22.valid || !g18.valid || !s1kg.valid || !s10g.valid) {
       this.saveError.set('Please enter valid numbers between ₹1 and ₹1,00,00,000 (leave blank for On Request).');
       return;
     }
@@ -399,6 +415,7 @@ export class OwnerRatesPage implements OnInit {
     try {
       const saved = await this.metalRates.saveRates({
         gold24kPer10g: g24.value,
+        gold24k995Per10g: g24_995.value,
         gold22kPer10g: g22.value,
         gold18kPer10g: g18.value,
         silverPer1kg: s1kg.value,
@@ -408,6 +425,7 @@ export class OwnerRatesPage implements OnInit {
       });
       this.populateForm(
         saved.gold24kPer10g,
+        saved.gold24k995Per10g ?? null,
         saved.gold22kPer10g,
         saved.gold18kPer10g,
         saved.silverPer1kg,
@@ -451,6 +469,7 @@ export class OwnerRatesPage implements OnInit {
 
   private populateForm(
     gold24k: number | null,
+    gold24k995: number | null,
     gold22k: number | null,
     gold18k: number | null,
     silver1kg: number | null,
@@ -460,6 +479,7 @@ export class OwnerRatesPage implements OnInit {
   ): void {
     this.rateForm.patchValue({
       gold24kPer10g: gold24k !== null ? String(gold24k) : '',
+      gold24k995Per10g: gold24k995 !== null ? String(gold24k995) : '',
       gold22kPer10g: gold22k !== null ? String(gold22k) : '',
       gold18kPer10g: gold18k !== null ? String(gold18k) : '',
       silverPer1kg: silver1kg !== null ? String(silver1kg) : '',

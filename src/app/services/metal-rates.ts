@@ -41,6 +41,7 @@ const IN_FORMATTER = new Intl.NumberFormat('en-IN', {
 const EMPTY_RATES: MetalRatesResponse = {
   available: false,
   gold24kPer10g: null,
+  gold24k995Per10g: null,
   gold22kPer10g: null,
   gold18kPer10g: null,
   silverPer1kg: null,
@@ -145,6 +146,7 @@ export class MetalRates {
 
   async saveRates(input: {
     gold24kPer10g: number | null;
+    gold24k995Per10g: number | null;
     gold22kPer10g: number | null;
     gold18kPer10g: number | null;
     silverPer1kg: number | null;
@@ -159,6 +161,7 @@ export class MetalRates {
     }
 
     const gold24kPer10g = this.validateRate(input.gold24kPer10g);
+    const gold24k995Per10g = this.validateRate(input.gold24k995Per10g);
     const gold22kPer10g = this.validateRate(input.gold22kPer10g);
     const gold18kPer10g = this.validateRate(input.gold18kPer10g);
     const silverPer1kg = this.validateRate(input.silverPer1kg);
@@ -173,6 +176,7 @@ export class MetalRates {
 
     const payload = {
       gold24kPer10g,
+      gold24k995Per10g,
       gold22kPer10g,
       gold18kPer10g,
       silverPer1kg,
@@ -192,12 +196,14 @@ export class MetalRates {
     const next: MetalRatesResponse = {
       available: Boolean(
         gold24kPer10g !== null ||
+          gold24k995Per10g !== null ||
           gold22kPer10g !== null ||
           gold18kPer10g !== null ||
           silverPer1kg !== null ||
           silverPer10g !== null,
       ),
       gold24kPer10g,
+      gold24k995Per10g,
       gold22kPer10g,
       gold18kPer10g,
       silverPer1kg,
@@ -237,6 +243,7 @@ export class MetalRates {
         }
         const data = snap.data() as Record<string, unknown>;
         const gold24kPer10g = this.validateRate(data['gold24kPer10g']);
+        const gold24k995Per10g = this.validateRate(data['gold24k995Per10g']);
         const gold22kPer10g = this.validateRate(data['gold22kPer10g']);
         const gold18kPer10g = this.validateRate(data['gold18kPer10g']);
         const silverPer1kg = this.validateRate(data['silverPer1kg']);
@@ -250,12 +257,14 @@ export class MetalRates {
         this.rates.set({
           available: Boolean(
             gold24kPer10g !== null ||
+              gold24k995Per10g !== null ||
               gold22kPer10g !== null ||
               gold18kPer10g !== null ||
               silverPer1kg !== null ||
               silverPer10g !== null,
           ),
           gold24kPer10g,
+          gold24k995Per10g,
           gold22kPer10g,
           gold18kPer10g,
           silverPer1kg,

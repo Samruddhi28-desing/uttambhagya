@@ -1011,6 +1011,7 @@
   "metalRates": {
     "available": false,
     "gold24kPer10g": null,
+    "gold24k995Per10g": null,
     "gold22kPer10g": null,
     "gold18kPer10g": null,
     "silverPer1kg": null,

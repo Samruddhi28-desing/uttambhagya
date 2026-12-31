@@ -135,6 +135,7 @@ export interface GoogleReviewsResponse {
 export interface MetalRatesResponse {
   available: boolean;
   gold24kPer10g: number | null;
+  gold24k995Per10g?: number | null;
   gold22kPer10g: number | null;
   gold18kPer10g: number | null;
   silverPer1kg: number | null;
