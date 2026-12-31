@@ -1,5 +1,5 @@
 import {getApp, getApps, initializeApp, FirebaseApp} from 'firebase/app';
-import {Auth, getAuth} from 'firebase/auth';
+import {Auth, browserLocalPersistence, getAuth, setPersistence} from 'firebase/auth';
 import {doc, Firestore, getDocFromServer, getFirestore} from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 
@@ -52,6 +52,9 @@ export function getFirebaseClients(): {
   }
   if (!cachedAuth) {
     cachedAuth = getAuth(cachedApp);
+    void setPersistence(cachedAuth, browserLocalPersistence).catch(() => {
+      // Ignore storage-restricted environments (e.g. strict private browsing).
+    });
   }
 
   if (!connectionTested) {
