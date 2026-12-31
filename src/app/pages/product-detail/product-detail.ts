@@ -29,7 +29,7 @@ import {StoreService} from '../../services/store';
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <!-- Left: Multi-Image Gallery -->
           <div class="lg:col-span-7 space-y-4">
-            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0A1916] border border-[#0F2420]/10">
+            <div class="protected-media relative aspect-[4/3] w-full overflow-hidden bg-[#0A1916] border border-[#0F2420]/10">
               @if (activeImage() && !mainImgError()) {
                 <button
                   type="button"
@@ -228,7 +228,7 @@ import {StoreService} from '../../services/store';
                 <span>Enquire on WhatsApp</span>
               </a>
               <a
-                [href]="'tel:+91' + (store.storeInfo().phones[0] || '9762971896')"
+                [href]="'tel:+91' + (store.storeInfo().phones[0] || '9370313109')"
                 class="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-medium border border-[#0F2420]/20 text-[#0F2420] hover:border-[#BA9449] transition-colors"
               >
                 <mat-icon class="!text-[18px]">call</mat-icon>
@@ -351,12 +351,14 @@ import {StoreService} from '../../services/store';
           >
             <mat-icon>close</mat-icon>
           </button>
-          <img
-            [src]="activeImage()"
-            [alt]="item.name"
-            referrerpolicy="no-referrer"
-            class="animate-modal max-h-[90vh] max-w-[92vw] object-contain border border-[#BA9449]/30"
-          />
+          <div class="protected-media animate-modal overflow-hidden border border-[#BA9449]/30">
+            <img
+              [src]="activeImage()"
+              [alt]="item.name"
+              referrerpolicy="no-referrer"
+              class="block max-h-[90vh] max-w-[92vw] object-contain"
+            />
+          </div>
         </div>
       }
     } @else {

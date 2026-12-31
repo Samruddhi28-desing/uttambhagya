@@ -15,7 +15,7 @@ import {CategoryMotif} from '../category-motif/category-motif';
     >
       <a
         [routerLink]="['/product', product().id]"
-        class="relative block aspect-[4/3] w-full overflow-hidden bg-[#0A1916]"
+        class="protected-media relative block aspect-[4/3] w-full overflow-hidden bg-[#0A1916]"
       >
         @if (primaryImage() && !imgError()) {
           <img

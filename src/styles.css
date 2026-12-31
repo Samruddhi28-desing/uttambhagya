@@ -227,3 +227,59 @@ html {
     transform: none;
   }
 }
+
+/* Design protection: deter saving, dragging, copying, screenshots, and printing */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.protected-media {
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.protected-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background-repeat: repeat;
+  background-size: 230px 150px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='150' viewBox='0 0 230 150'%3E%3Cg transform='rotate(-24 115 75)'%3E%3Ctext x='115' y='72' text-anchor='middle' font-family='Georgia, serif' font-size='13' font-weight='600' letter-spacing='1.5' fill='%23ffffff' fill-opacity='0.28'%3EUttambhagya Jewellers LLP%3C/text%3E%3Ctext x='115' y='90' text-anchor='middle' font-family='sans-serif' font-size='8' letter-spacing='2' fill='%23DBC187' fill-opacity='0.28'%3EPROTECTED DESIGN%3C/text%3E%3C/g%3E%3C/svg%3E");
+}
+
+.protection-shield-blur {
+  filter: blur(22px) brightness(0.45);
+  transition: filter 140ms ease;
+}
+
+.print-protection-notice {
+  display: none;
+}
+
+@media print {
+  .protection-content,
+  .protection-toast,
+  .protection-overlay {
+    display: none !important;
+  }
+
+  .print-protection-notice {
+    display: flex !important;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    text-align: center;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    color: #0F2420;
+    background: #F4F6F3;
+  }
+}
+

@@ -849,15 +849,15 @@ export const DEFAULT_TESTIMONIALS: CustomerTestimonial[] = [];
 export const DEFAULT_STORE_INFO: StoreInfo = {
   brandName: 'Uttambhagya Jewellers LLP',
   marathiName: 'उत्तमभाग्य ज्वेलर्स',
-  proprietorLine: 'M/s. Dineshkumar Uttamchand Samdadiya (आंदुशेठची नवी पेढी)',
+  proprietorLine: 'M/s. Dineshkumar Uttamchand Samdadia (आंदुशेठची नवी पेढी)',
   tagline: 'Every Occasion Deserves a Touch of Gold.',
   announcementText:
     '916 BIS Hallmarked Gold · Zero Deduction on Exchange · Suvarna Vruddhi 12+1 Monthly Gold Plan · Manchar, Pune',
   addressLine1: 'H. No. 331, Uttambhagya Jewellers, Bazar Peth',
   addressLine2: 'Manchar, Ambegaon, Dist. Pune, Maharashtra 410503',
   marathiAddress: 'घर क्र. ३३१, बाजारपेठ, मु. पो. मंचर, ता. आंबेगाव, जि. पुणे ४१०५०३',
-  phones: ['9762971896', '8329328051'],
-  whatsappNumber: '919762971896',
+  phones: ['9370313109', '9730473989'],
+  whatsappNumber: '919370313109',
   email: 'contact@uttambhagyajewellers.example',
   instagramHandle: '@uttambhagya_jewellers',
   instagramUrl: 'https://www.instagram.com/',
@@ -870,9 +870,9 @@ export const DEFAULT_STORE_INFO: StoreInfo = {
   flyerImage: '/assets/aistudio/WhatsApp_Image_2026-12-11_at_9.49.00_PM_374832a6.jpeg',
   about: {
     shopHistory:
-      'Rooted in the trusted lineage of Andusheth\'s family jewellery house (आंदुशेठची नवी पेढी), Uttambhagya Jewellers LLP — M/s. Dineshkumar Uttamchand Samdadiya — serves families across Manchar, Ambegaon, and Pune district from our showroom at H. No. 331, Bazar Peth, Manchar.',
+      'Rooted in the trusted lineage of Andusheth\'s family jewellery house (आंदुशेठची नवी पेढी), Uttambhagya Jewellers LLP — M/s. Dineshkumar Uttamchand Samdadia — serves families across Manchar, Ambegaon, and Pune district from our showroom at H. No. 331, Bazar Peth, Manchar.',
     founderIntro:
-      'Led by M/s. Dineshkumar Uttamchand Samdadiya, our showroom is built on personal accountability, honest guidance, and warm hospitality for every family that steps through our doors.',
+      'Led by M/s. Dineshkumar Uttamchand Samdadia, our showroom is built on personal accountability, honest guidance, and warm hospitality for every family that steps through our doors.',
     brandPhilosophy:
       'Every Occasion Deserves a Touch of Gold. We believe buying jewellery is a deeply personal milestone—guided by clear purity standards, 916 BIS hallmarking, and fair, zero-deduction exchange practices.',
     craftsmanship:

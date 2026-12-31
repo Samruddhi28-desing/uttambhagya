@@ -14,10 +14,62 @@
     </span>
   </div>
 }
-<div class="min-h-screen flex flex-col bg-[#F4F6F3] text-[#0F2420]">
+<div
+  class="protection-content min-h-screen flex flex-col bg-[#F4F6F3] text-[#0F2420]"
+  [class.protection-shield-blur]="protection.shieldActive()"
+>
   <app-navbar />
   <main class="flex-1 animate-reveal">
     <router-outlet />
   </main>
   <app-footer />
+</div>
+
+@if (protection.shieldActive()) {
+  <div
+    role="alertdialog"
+    aria-modal="true"
+    aria-label="Design protection active"
+    class="protection-overlay fixed inset-0 z-[100] bg-[#0F2420]/95 backdrop-blur-md flex items-center justify-center p-6 text-center text-[#F4F6F3]"
+  >
+    <div class="max-w-md border border-[#BA9449]/45 bg-[#0C3A31]/90 p-8 shadow-md">
+      <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#BA9449]/20 text-[#DBC187]">
+        <mat-icon class="!text-[26px]">shield</mat-icon>
+      </div>
+      <h2 class="mt-4 font-editorial text-3xl font-semibold text-white">
+        Design Protection Active
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-[#F4F6F3]/80">
+        Screenshots, printing, and downloading are restricted to protect exclusive designs of Uttambhagya Jewellers LLP.
+      </p>
+      <button
+        type="button"
+        (click)="protection.dismissShield()"
+        class="mt-6 inline-flex items-center gap-2 border border-[#BA9449] bg-[#BA9449] px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-[#0F2420] hover:bg-[#DBC187] transition-colors cursor-pointer"
+      >
+        <mat-icon class="!text-[16px]">visibility</mat-icon>
+        <span>Return to Showroom</span>
+      </button>
+    </div>
+  </div>
+}
+
+@if (protection.toastMessage(); as message) {
+  <div
+    role="status"
+    aria-live="polite"
+    class="protection-toast fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] flex items-center gap-2 bg-[#0F2420] text-[#F4F6F3] border border-[#BA9449]/45 px-4 py-2.5 text-xs shadow-md whitespace-nowrap"
+  >
+    <mat-icon class="!text-[16px] text-[#DBC187]">lock</mat-icon>
+    <span>{{ message }}</span>
+  </div>
+}
+
+<div class="print-protection-notice">
+  <div>
+    <h1 class="text-3xl font-semibold">Design Protection Active</h1>
+    <p class="mt-2 text-sm">
+      Printing and saving jewellery designs is disabled. Visit Uttambhagya Jewellers LLP, Bazar Peth, Manchar to view our collections in person.
+    </p>
+  </div>
 </div>

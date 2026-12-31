@@ -117,7 +117,7 @@ import {StoreService} from '../../services/store';
                 <span>Open WhatsApp</span>
               </a>
               <a
-                [href]="'tel:+91' + (store.storeInfo().phones[0] || '9762971896')"
+                [href]="'tel:+91' + (store.storeInfo().phones[0] || '9370313109')"
                 class="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold uppercase tracking-wider border border-[#DBC187]/50 text-[#F4F6F3] hover:border-[#DBC187] transition-colors"
               >
                 <mat-icon class="!text-[16px]">call</mat-icon>

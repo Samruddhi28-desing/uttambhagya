@@ -179,7 +179,7 @@ export class StoreService {
 
   buildWhatsAppUrl(customMessage?: string): string {
     const info = this.storeInfo();
-    const digits = info.whatsappNumber.replace(/\D/g, '') || '919762971896';
+    const digits = info.whatsappNumber.replace(/\D/g, '') || '919370313109';
     const text =
       customMessage ||
       `Namaste Uttambhagya Jewellers LLP, I would like to enquire about your jewellery collection.`;

@@ -43,7 +43,7 @@ import {StoreService} from '../../services/store';
           <button
             type="button"
             (click)="lightboxPhoto.set(photo.imageUrl)"
-            class="card-silk group relative aspect-[4/3] overflow-hidden bg-[#0F2420] border border-[#0F2420]/10 text-left cursor-pointer"
+            class="protected-media card-silk group relative aspect-[4/3] overflow-hidden bg-[#0F2420] border border-[#0F2420]/10 text-left cursor-pointer"
           >
             <img
               [src]="photo.imageUrl"
@@ -84,12 +84,14 @@ import {StoreService} from '../../services/store';
         >
           <mat-icon>close</mat-icon>
         </button>
-        <img
-          [src]="lightboxPhoto()"
-          alt="Showroom preview"
-          referrerpolicy="no-referrer"
-          class="animate-modal max-h-[88vh] max-w-[92vw] object-contain border border-[#BA9449]/30"
-        />
+        <div class="protected-media animate-modal overflow-hidden border border-[#BA9449]/30">
+          <img
+            [src]="lightboxPhoto()"
+            alt="Showroom preview"
+            referrerpolicy="no-referrer"
+            class="block max-h-[88vh] max-w-[92vw] object-contain"
+          />
+        </div>
       </div>
     }
   `,
