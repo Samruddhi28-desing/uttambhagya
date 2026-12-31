@@ -143,14 +143,16 @@ import {SeoService} from '../../services/seo';
                 Unlocked for {{ metalRates.currentUser()?.email }} · Leave any field blank to show “On Request”.
               </p>
             </div>
-            <button
-              type="button"
-              (click)="signOut()"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#0F2420]/20 text-[#0F2420] hover:border-[#0F2420]/40 transition-colors cursor-pointer"
-            >
-              <mat-icon class="!text-[15px]">logout</mat-icon>
-              <span>Lock Device</span>
-            </button>
+            @if (saveMessage()) {
+              <button
+                type="button"
+                (click)="signOut()"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#0F2420]/20 text-[#0F2420] hover:border-[#0F2420]/40 transition-colors cursor-pointer"
+              >
+                <mat-icon class="!text-[15px]">lock</mat-icon>
+                <span>Lock Editing</span>
+              </button>
+            }
           </div>
 
           <form [formGroup]="rateForm" (ngSubmit)="saveRates()" class="space-y-4">

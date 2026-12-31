@@ -14,7 +14,9 @@ import {debounceTime} from 'rxjs';
 import {MetalRates} from '../../services/metal-rates';
 import {StoreService} from '../../services/store';
 
-type AutoSaveState = 'idle' | 'saving' | 'saved' | 'error';
+type AutoSaveState = 'idle' | 'dirty' | 'saving' | 'saved' | 'error';
+
+const DEFAULT_NOTE = 'Please confirm today’s exact billing rate at our Manchar showroom.';
 
 @Component({
   selector: 'app-live-rates',
@@ -54,17 +56,19 @@ type AutoSaveState = 'idle' | 'saving' | 'saved' | 'error';
                   <mat-icon class="!text-[14px] !w-[14px] !h-[14px] leading-none">error_outline</mat-icon>
                   {{ saveError() }}
                 </span>
+              } @else if (saveState() === 'dirty') {
+                <span class="text-[11px] text-[#0F2420]/55">Unsaved changes...</span>
               }
             }
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5">
-            @if (metalRates.isAuthorizedOwner()) {
+            @if (metalRates.isAuthorizedOwner() && saveState() === 'saved') {
               <button
                 type="button"
                 (click)="signOut()"
                 title="Lock rate editing on this device"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#0F2420]/70 border border-[#0F2420]/15 hover:border-[#0F2420]/40 hover:text-[#0F2420] transition-colors cursor-pointer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#0F2420]/75 border border-[#0F2420]/20 hover:border-[#0F2420]/45 hover:text-[#0F2420] transition-colors cursor-pointer"
               >
                 <mat-icon class="!text-[15px] !w-[15px] !h-[15px] leading-none">lock</mat-icon>
                 <span>Lock Editing</span>
@@ -85,7 +89,7 @@ type AutoSaveState = 'idle' | 'saving' | 'saved' | 'error';
 
         <!-- Rates Grid: clean read-only for customers; inline auto-save inputs for unlocked owner -->
         @if (metalRates.isAuthorizedOwner()) {
-          <form [formGroup]="rateForm" class="mt-6 space-y-4">
+          <form [formGroup]="rateForm" (ngSubmit)="saveNow()" class="mt-6 space-y-4">
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
               <!-- 24K Gold -->
               <label class="block border border-[#BA9449]/45 bg-[#F4F6F3] p-4 sm:p-5 focus-within:border-[#135347] transition-colors">
@@ -99,7 +103,9 @@ type AutoSaveState = 'idle' | 'saving' | 'saved' | 'error';
                     min="1"
                     max="10000000"
                     step="1"
+                    inputmode="numeric"
                     formControlName="gold24kPer10g"
+                    (blur)="saveNow()"
                     placeholder="On Request"
                     class="w-full bg-transparent font-editorial text-2xl sm:text-3xl font-semibold text-[#0F2420] tabular-nums focus:outline-none placeholder:text-base placeholder:font-sans placeholder:font-normal placeholder:text-[#0F2420]/40"
                   />
@@ -119,7 +125,9 @@ type AutoSaveState = 'idle' | 'saving' | 'saved' | 'error';
                     min="1"
                     max="10000000"
                     step="1"
+                    inputmode="numeric"
                     formControlName="gold22kPer10g"
+                    (blur)="saveNow()"
                     placeholder="On Request"
                     class="w-full bg-transparent font-editorial text-2xl sm:text-3xl font-semibold text-white tabular-nums focus:outline-none placeholder:text-base placeholder:font-sans placeholder:font-normal placeholder:text-white/45"
                   />
@@ -139,7 +147,9 @@ type AutoSaveState = 'idle' | 'saving' | 'saved' | 'error';
                     min="1"
                     max="10000000"
                     step="1"
+                    inputmode="numeric"
                     formControlName="gold18kPer10g"
+                    (blur)="saveNow()"
                     placeholder="On Request"
                     class="w-full bg-transparent font-editorial text-2xl sm:text-3xl font-semibold text-[#0F2420] tabular-nums focus:outline-none placeholder:text-base placeholder:font-sans placeholder:font-normal placeholder:text-[#0F2420]/40"
                   />
@@ -159,7 +169,9 @@ type AutoSaveState = 'idle' | 'saving' | 'saved' | 'error';
                     min="1"
                     max="10000000"
                     step="1"
+                    inputmode="numeric"
                     formControlName="silverPer1kg"
+                    (blur)="saveNow()"
                     placeholder="On Request"
                     class="w-full bg-transparent font-editorial text-2xl sm:text-3xl font-semibold text-[#0F2420] tabular-nums focus:outline-none placeholder:text-base placeholder:font-sans placeholder:font-normal placeholder:text-[#0F2420]/40"
                   />
@@ -183,23 +195,37 @@ type AutoSaveState = 'idle' | 'saving' | 'saved' | 'error';
                   type="text"
                   maxlength="60"
                   formControlName="updatedLabel"
+                  (blur)="saveNow()"
                   placeholder="e.g. 31 Dec 2026"
                   class="w-full border border-[#0F2420]/15 bg-[#F4F6F3] px-3 py-1.5 text-xs text-[#0F2420] focus:outline-none focus:border-[#135347]"
                 />
               </label>
               <label class="block sm:col-span-2">
                 <span class="block text-[10px] font-semibold uppercase tracking-wider text-[#0F2420]/55 mb-1">
-                  Showroom Note (changes auto-save live for all visitors)
+                  Showroom Note (auto-saves when you finish typing)
                 </span>
                 <input
                   type="text"
                   maxlength="200"
                   formControlName="note"
+                  (blur)="saveNow()"
                   placeholder="e.g. Rates exclude 3% GST and making charges."
                   class="w-full border border-[#0F2420]/15 bg-[#F4F6F3] px-3 py-1.5 text-xs text-[#0F2420] focus:outline-none focus:border-[#135347]"
                 />
               </label>
             </div>
+
+            @if (saveState() === 'dirty' || saveState() === 'error') {
+              <div class="flex justify-end pt-1">
+                <button
+                  type="submit"
+                  class="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold bg-[#135347] text-white hover:bg-[#0C3A31] transition-colors cursor-pointer"
+                >
+                  <mat-icon class="!text-[14px] !w-[14px] !h-[14px] leading-none">save</mat-icon>
+                  <span>Save Now</span>
+                </button>
+              </div>
+            }
           </form>
         } @else {
           <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
@@ -270,8 +296,10 @@ export class LiveRates {
 
   readonly saveState = signal<AutoSaveState>('idle');
   readonly saveError = signal('');
+  readonly liveSilver1kg = signal<number | null>(null);
 
   private isPersisting = false;
+  private pendingSave = false;
   private hasLocalEdits = false;
   private lastSavedSignature = '';
 
@@ -285,8 +313,12 @@ export class LiveRates {
   });
 
   readonly derivedSilver10g = computed(() => {
-    const silver1kg = this.metalRates.rates().silverPer1kg;
-    return silver1kg !== null ? Math.round(silver1kg / 100) : this.metalRates.rates().silverPer10g;
+    const typed = this.liveSilver1kg();
+    if (typed !== null) {
+      return Math.round(typed / 100);
+    }
+    const saved = this.metalRates.rates().silverPer1kg;
+    return saved !== null ? Math.round(saved / 100) : this.metalRates.rates().silverPer10g;
   });
 
   readonly confirmRateWhatsappUrl = computed(() =>
@@ -303,18 +335,20 @@ export class LiveRates {
         return;
       }
 
+      const normalizedNote = (current.note || '').trim().slice(0, 200) || DEFAULT_NOTE;
       const sig = this.buildSignature(
         current.gold24kPer10g,
         current.gold22kPer10g,
         current.gold18kPer10g,
         current.silverPer1kg,
-        current.updatedAt || '',
-        current.note || '',
+        (current.updatedAt || '').trim(),
+        normalizedNote,
       );
       if (sig === this.lastSavedSignature) {
         return;
       }
       this.lastSavedSignature = sig;
+      this.liveSilver1kg.set(current.silverPer1kg);
       this.rateForm.patchValue(
         {
           gold24kPer10g: current.gold24kPer10g !== null ? String(current.gold24kPer10g) : '',
@@ -328,31 +362,37 @@ export class LiveRates {
       );
     });
 
+    this.rateForm.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((val) => {
+      if (!this.metalRates.isAuthorizedOwner()) {
+        return;
+      }
+      this.hasLocalEdits = true;
+      this.liveSilver1kg.set(this.parseNum(val.silverPer1kg));
+      if (this.saveState() !== 'saving') {
+        this.saveState.set('dirty');
+      }
+    });
+
     this.rateForm.valueChanges
-      .pipe(debounceTime(1000), takeUntilDestroyed(this.destroyRef))
+      .pipe(debounceTime(600), takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {
         if (!this.metalRates.isAuthorizedOwner()) {
           return;
         }
-        void this.autoSave();
+        void this.saveNow();
       });
-
-    this.rateForm.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
-      if (this.metalRates.isAuthorizedOwner()) {
-        this.hasLocalEdits = true;
-      }
-    });
   }
 
-  async signOut(): Promise<void> {
-    this.hasLocalEdits = false;
-    this.lastSavedSignature = '';
-    this.saveState.set('idle');
-    this.saveError.set('');
-    await this.metalRates.signOutOwner();
-  }
+  async saveNow(): Promise<void> {
+    if (!this.metalRates.isAuthorizedOwner()) {
+      return;
+    }
 
-  private async autoSave(): Promise<void> {
+    if (this.isPersisting) {
+      this.pendingSave = true;
+      return;
+    }
+
     const raw = this.rateForm.getRawValue();
     const gold24kPer10g = this.parseNum(raw.gold24kPer10g);
     const gold22kPer10g = this.parseNum(raw.gold22kPer10g);
@@ -361,7 +401,7 @@ export class LiveRates {
     const silverPer10g = silverPer1kg !== null ? Math.round(silverPer1kg / 100) : null;
     const rawLabel = (raw.updatedLabel || '').trim().slice(0, 60);
     const updatedLabel = rawLabel || this.todayIstLabel();
-    const note = (raw.note || '').trim().slice(0, 200);
+    const note = (raw.note || '').trim().slice(0, 200) || DEFAULT_NOTE;
 
     const sig = this.buildSignature(
       gold24kPer10g,
@@ -373,10 +413,14 @@ export class LiveRates {
     );
     if (sig === this.lastSavedSignature) {
       this.hasLocalEdits = false;
+      if (this.saveState() === 'dirty') {
+        this.saveState.set('idle');
+      }
       return;
     }
 
     this.isPersisting = true;
+    this.pendingSave = false;
     this.saveState.set('saving');
     this.saveError.set('');
 
@@ -399,14 +443,33 @@ export class LiveRates {
     } catch (error) {
       const msg = error instanceof Error ? error.message : String(error);
       this.saveState.set('error');
-      this.saveError.set(
-        msg.includes('Quota exceeded')
-          ? 'Daily database limit reached'
-          : 'Could not save changes',
-      );
+      if (msg.includes('Quota exceeded')) {
+        this.saveError.set('Daily database limit reached');
+      } else if (msg.includes('Missing or insufficient permissions') || msg.includes('PERMISSION_DENIED')) {
+        this.saveError.set('Permission denied — check owner login');
+      } else {
+        this.saveError.set('Could not save — please tap Save Now');
+      }
     } finally {
       this.isPersisting = false;
+      if (this.pendingSave) {
+        this.pendingSave = false;
+        void this.saveNow();
+      }
     }
+  }
+
+  async signOut(): Promise<void> {
+    if (this.hasLocalEdits) {
+      await this.saveNow();
+    }
+    this.hasLocalEdits = false;
+    this.pendingSave = false;
+    this.lastSavedSignature = '';
+    this.liveSilver1kg.set(null);
+    this.saveState.set('idle');
+    this.saveError.set('');
+    await this.metalRates.signOutOwner();
   }
 
   private buildSignature(
