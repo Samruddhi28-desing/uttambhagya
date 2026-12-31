@@ -110,6 +110,11 @@ import {BrandLotus} from '../brand-lotus/brand-lotus';
                 </a>
               </li>
               <li>
+                <a routerLink="/offers" class="hover:text-[#BA9449] transition-colors">
+                  Offers & Schemes
+                </a>
+              </li>
+              <li>
                 <a routerLink="/why-us" class="hover:text-[#BA9449] transition-colors">
                   Why Choose Us
                 </a>

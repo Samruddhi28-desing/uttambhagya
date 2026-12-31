@@ -21,6 +21,11 @@ export const routes: Routes = [
       import('./pages/featured/featured').then((m) => m.FeaturedPage),
   },
   {
+    path: 'offers',
+    loadComponent: () =>
+      import('./pages/offers/offers').then((m) => m.OffersPage),
+  },
+  {
     path: 'why-us',
     loadComponent: () =>
       import('./pages/why-us/why-us').then((m) => m.WhyUsPage),

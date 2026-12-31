@@ -181,6 +181,7 @@ export class Navbar {
     {label: 'About', route: '/about'},
     {label: 'Collections', route: '/collections'},
     {label: 'Featured', route: '/featured'},
+    {label: 'Offers', route: '/offers'},
     {label: 'Why Us', route: '/why-us'},
     {label: 'Gallery', route: '/gallery'},
     {label: 'Reviews', route: '/testimonials'},

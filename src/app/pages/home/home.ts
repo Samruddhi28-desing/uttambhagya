@@ -14,6 +14,7 @@ import {MatIconModule} from '@angular/material/icon';
 import {RouterLink} from '@angular/router';
 import {animate, stagger} from 'motion';
 import {LiveRates} from '../../components/live-rates/live-rates';
+import {OfferSlideshow} from '../../components/offer-slideshow/offer-slideshow';
 import {ScrollReveal} from '../../directives/scroll-reveal';
 import {SeoService} from '../../services/seo';
 import {StoreService} from '../../services/store';
@@ -29,7 +30,7 @@ interface HomeSectionCard {
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, MatIconModule, ScrollReveal, LiveRates],
+  imports: [RouterLink, MatIconModule, ScrollReveal, LiveRates, OfferSlideshow],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <!-- Hero Section -->
@@ -116,6 +117,9 @@ interface HomeSectionCard {
 
     <!-- Live Indicative Gold & Silver Rates -->
     <app-live-rates />
+
+    <!-- Current Showroom Offers Slideshow -->
+    <app-offer-slideshow [showSectionHeading]="true" />
 
     <!-- Explore Every Section (Dedicated Pages Directory) -->
     <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
