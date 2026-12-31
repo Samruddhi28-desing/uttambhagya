@@ -94,7 +94,7 @@ import {StoreService} from '../../services/store';
                       [src]="imgUrl"
                       [alt]="item.name + ' view ' + (idx + 1)"
                       referrerpolicy="no-referrer"
-                      class="h-full w-full object-cover"
+                      class="pointer-events-none h-full w-full object-cover"
                     />
                   </button>
                 }

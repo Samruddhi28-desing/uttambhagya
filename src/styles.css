@@ -243,6 +243,14 @@ img {
   -webkit-touch-callout: none;
 }
 
+.protected-media img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
 .protected-media::after {
   content: "";
   position: absolute;
@@ -250,8 +258,8 @@ img {
   z-index: 3;
   pointer-events: none;
   background-repeat: repeat;
-  background-size: 230px 150px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='150' viewBox='0 0 230 150'%3E%3Cg transform='rotate(-24 115 75)'%3E%3Ctext x='115' y='72' text-anchor='middle' font-family='Georgia, serif' font-size='13' font-weight='600' letter-spacing='1.5' fill='%23ffffff' fill-opacity='0.28'%3EUttambhagya Jewellers LLP%3C/text%3E%3Ctext x='115' y='90' text-anchor='middle' font-family='sans-serif' font-size='8' letter-spacing='2' fill='%23DBC187' fill-opacity='0.28'%3EPROTECTED DESIGN%3C/text%3E%3C/g%3E%3C/svg%3E");
+  background-size: 210px 135px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='135' viewBox='0 0 210 135'%3E%3Cg transform='rotate(-26 105 68)'%3E%3Ctext x='105' y='64' text-anchor='middle' font-family='Georgia, serif' font-size='12.5' font-weight='700' letter-spacing='1.2' fill='%23ffffff' fill-opacity='0.34' stroke='%230F2420' stroke-opacity='0.22' stroke-width='0.5'%3EUttambhagya Jewellers LLP%3C/text%3E%3Ctext x='105' y='80' text-anchor='middle' font-family='sans-serif' font-size='7.5' font-weight='600' letter-spacing='2' fill='%23DBC187' fill-opacity='0.38' stroke='%230F2420' stroke-opacity='0.18' stroke-width='0.35'%3ENO SCREENSHOT · PROTECTED%3C/text%3E%3C/g%3E%3C/svg%3E");
 }
 
 .protection-shield-blur {

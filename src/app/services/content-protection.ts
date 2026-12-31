@@ -92,6 +92,11 @@ export class ContentProtection {
       }
     };
 
+    const isTouchDevice = (): boolean =>
+      navigator.maxTouchPoints > 0 ||
+      (typeof window.matchMedia === 'function' &&
+        window.matchMedia('(pointer: coarse)').matches);
+
     const onVisibilityChange = (): void => {
       if (document.hidden) {
         this.clearShieldTimer();
@@ -101,6 +106,41 @@ export class ContentProtection {
         this.shieldTimer = setTimeout(() => {
           this.shieldActive.set(false);
         }, 250);
+      }
+    };
+
+    const onWindowBlur = (): void => {
+      if (!isTouchDevice()) {
+        return;
+      }
+      setTimeout(() => {
+        if (document.activeElement?.tagName !== 'IFRAME') {
+          this.clearShieldTimer();
+          this.shieldActive.set(true);
+        }
+      }, 0);
+    };
+
+    const onWindowFocus = (): void => {
+      if (!document.hidden) {
+        this.clearShieldTimer();
+        this.shieldTimer = setTimeout(() => {
+          this.shieldActive.set(false);
+        }, 200);
+      }
+    };
+
+    const onPageHide = (): void => {
+      this.clearShieldTimer();
+      this.shieldActive.set(true);
+    };
+
+    const onTouchStart = (event: TouchEvent): void => {
+      if (event.touches.length >= 3) {
+        if (event.cancelable) {
+          event.preventDefault();
+        }
+        this.triggerShield(2800);
       }
     };
 
@@ -121,6 +161,11 @@ export class ContentProtection {
     window.addEventListener('keydown', onKeyDown, true);
     window.addEventListener('keyup', onKeyUp, true);
     document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('blur', onWindowBlur);
+    window.addEventListener('focus', onWindowFocus);
+    window.addEventListener('pagehide', onPageHide);
+    window.addEventListener('pageshow', onWindowFocus);
+    document.addEventListener('touchstart', onTouchStart, {passive: false, capture: true});
     window.addEventListener('beforeprint', onBeforePrint);
     window.addEventListener('afterprint', onAfterPrint);
 
@@ -134,6 +179,11 @@ export class ContentProtection {
       window.removeEventListener('keydown', onKeyDown, true);
       window.removeEventListener('keyup', onKeyUp, true);
       document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('blur', onWindowBlur);
+      window.removeEventListener('focus', onWindowFocus);
+      window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener('pageshow', onWindowFocus);
+      document.removeEventListener('touchstart', onTouchStart, true);
       window.removeEventListener('beforeprint', onBeforePrint);
       window.removeEventListener('afterprint', onAfterPrint);
     });
